@@ -1,0 +1,146 @@
+@import "tailwindcss";
+@source not "../reference";
+@source not "../DevOps Engineer Portfolio Website (Community)";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", "Noto Sans Devanagari", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: "Outfit", "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-script: "Caveat", cursive;
+  --font-serif: "EB Garamond", Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #111111;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html.dark {
+    background-color: #0e1015;
+    color: #f8fafc;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: clip;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+/* Sky hero gradient matching reference architecture */
+.hero-sky-bg {
+  background: linear-gradient(
+    180deg,
+    #2573e2 0%,
+    #3583ec 28%,
+    #5fa1f3 56%,
+    #a8cdf9 80%,
+    #e2effe 92%,
+    #ffffff 100%
+  );
+}
+
+.dark .hero-sky-bg {
+  background: linear-gradient(
+    180deg,
+    #0b2247 0%,
+    #0f2d5c 32%,
+    #13294b 62%,
+    #101929 86%,
+    #0e1015 100%
+  );
+}
+
+/* Glassmorphism floating pill navbar */
+.glass-pill-nav {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.52) 100%
+  );
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 12px 38px -12px rgba(15, 35, 75, 0.22),
+    0 1px 0 0 rgba(255, 255, 255, 0.6) inset;
+}
+
+.dark .glass-pill-nav {
+  background: linear-gradient(
+    145deg,
+    rgba(23, 28, 39, 0.84) 0%,
+    rgba(17, 21, 30, 0.72) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 14px 40px -12px rgba(0, 0, 0, 0.65),
+    0 1px 0 0 rgba(255, 255, 255, 0.08) inset;
+}
+
+/* Orbital animations for Hero solar system */
+@keyframes orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-ccw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.orbit-inner {
+  animation: orbit-cw 38s linear infinite;
+}
+
+.orbit-inner-counter {
+  animation: orbit-ccw 38s linear infinite;
+}
+
+.orbit-outer {
+  animation: orbit-ccw 54s linear infinite;
+}
+
+.orbit-outer-counter {
+  animation: orbit-cw 54s linear infinite;
+}
+
+.orbit-paused,
+.orbit-paused * {
+  animation-play-state: paused !important;
+}
+
+/* Halftone dot wordmark in footer */
+.halftone-wordmark-text {
+  background-image: radial-gradient(circle, #3b82f6 52%, transparent 56%);
+  background-size: 9px 9px;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .halftone-wordmark-text {
+  background-image: radial-gradient(circle, #60a5fa 52%, transparent 56%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-inner,
+  .orbit-inner-counter,
+  .orbit-outer,
+  .orbit-outer-counter {
+    animation: none !important;
+  }
+}
