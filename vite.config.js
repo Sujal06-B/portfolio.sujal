@@ -10,7 +10,7 @@ export default defineConfig({
   root: path.resolve(__dirname, 'client'),
   publicDir: path.resolve(__dirname, 'client/public'),
   plugins: [react(), tailwindcss()],
-  base: '/PortfolioWesite/',
+  base: '/portfolio.sujal/',
   resolve: {
     extensions: ['.mjs', '.mts', '.ts', '.tsx', '.js', '.jsx', '.json'],
     alias: {
