@@ -1,699 +1,828 @@
-export type Lang = "en" | "hi";
+export type Lang = "en" | "ja";
 
 export type RoutePath =
   | "/"
-  | "/skills"
-  | "/projects"
-  | "/certifications"
-  | "/open-source"
-  | "/experience"
+  | "/work"
+  | "/about"
   | "/contact"
+  | "/blog"
   | "/privacy";
-
-export const BASE_URL = import.meta.env.BASE_URL || "/";
-
-export const PROFILE = {
-  name: "Sujal N. Bolke",
-  brandName: "SUJAL BOLKE",
-  role: "DevOps & Cloud Engineer",
-  currentRole: "MERN Stack & DevOps Intern @ ORELSE",
-  location: "Kolhapur, India",
-  workModes: "Bengaluru · Pune · Mumbai · Hyderabad · Remote",
-  email: "bolkesujal@gmail.com",
-  phone: "+91 7410109645",
-  phoneHref: "tel:+917410109645",
-  github: "https://github.com/Sujal06-B",
-  linkedin: "https://www.linkedin.com/in/sujalbolke/",
-  instagram: "https://www.instagram.com/sujalbolke/",
-  resumeUrl: `${BASE_URL}Sujal_Resume.pdf`,
-  avatar: `${BASE_URL}profile-hero.png`,
-  aboutPhoto: `${BASE_URL}profile.png`,
-  heroGraphic: `${BASE_URL}hero-graphic.jpg`,
-};
-
-export interface OrbitTool {
-  id: string;
-  name: string;
-  category: string;
-  shortDesc: string;
-  shortDescHi: string;
-  longDesc: string;
-  highlights: string[];
-  color: string;
-  ring: "inner" | "outer";
-  angleDeg: number;
-  badge?: string;
-}
-
-export const ORBIT_TOOLS: OrbitTool[] = [
-  {
-    id: "docker",
-    name: "Docker",
-    category: "Containers & Runtime",
-    shortDesc: "Multi-stage & distroless builds (<75MB) with 100% dev-to-prod parity.",
-    shortDescHi: "मल्टी-स्टेज और डिस्ट्रोलेस बिल्ड्स (<75MB), 100% एनवायरनमेंट पैरिटी।",
-    longDesc:
-      "Containerized multi-service MERN & Python/Django microservices using multi-stage Dockerfiles, Docker Compose, and distroless images—eliminating environment drift across local and AWS EC2/EKS environments.",
-    highlights: ["<75MB multi-stage images", "100% dev-to-prod parity", "Docker Compose orchestration"],
-    color: "#2496ED",
-    ring: "inner",
-    angleDeg: 170,
-  },
-  {
-    id: "kubernetes",
-    name: "Kubernetes",
-    category: "Orchestration & SRE",
-    shortDesc: "Zero-downtime rolling updates, NGINX Ingress, Probes & HPA scaling.",
-    shortDescHi: "जीरो-डाउनटाइम रोलिंग अपडेट्स, NGINX इनग्रेस, और HPA ऑटो-स्केलिंग।",
-    longDesc:
-      "Orchestrating production-grade workloads with Deployments, Services, ConfigMaps, Secrets, Readiness/Liveness Probes, NGINX Ingress, and Horizontal Pod Autoscaling for 99.9% cluster uptime.",
-    highlights: ["99.9% cluster uptime", "HPA auto-scaling", "Zero-downtime rolling updates"],
-    color: "#326CE5",
-    ring: "inner",
-    angleDeg: 262,
-  },
-  {
-    id: "terraform",
-    name: "Terraform",
-    category: "Infrastructure as Code",
-    shortDesc: "Modular HCL 3-tier AWS VPCs with S3 + DynamoDB remote state locking.",
-    shortDescHi: "S3 + DynamoDB स्टेट लॉकिंग के साथ मॉड्यूलर HCL 3-टियर AWS VPC।",
-    longDesc:
-      "Authored reusable Terraform (HCL) modules provisioning multi-AZ 3-tier VPCs, public/private subnets, NAT Gateways, and hardened EC2 clusters paired with Ansible playbooks.",
-    highlights: ["2-AZ High Availability", "S3 + DynamoDB state lock", "Reproducible in minutes"],
-    color: "#7B42BC",
-    ring: "inner",
-    angleDeg: 65,
-  },
-  {
-    id: "aws",
-    name: "AWS Cloud",
-    category: "Cloud Infrastructure",
-    shortDesc: "EC2, VPC, S3, IAM, ECR, Route 53 & CloudWatch production ops.",
-    shortDescHi: "EC2, VPC, S3, IAM, ECR, Route 53 और CloudWatch प्रोडक्शन ऑप्स।",
-    longDesc:
-      "Managing production Linux EC2 instances, secure IAM & VPC networking, ECR container registries, Route 53 DNS, and S3 object storage for live startup platforms.",
-    highlights: ["EC2, VPC, IAM, S3, ECR", "Nginx + Certbot SSL/TLS", "Automated Bash backups"],
-    color: "#FF9900",
-    ring: "outer",
-    angleDeg: 244,
-  },
-  {
-    id: "cicd",
-    name: "GitHub Actions",
-    category: "CI/CD & Security",
-    shortDesc: "Automated pipelines + Trivy CVE gating cutting release cycles by 45%.",
-    shortDescHi: "ऑटोमेटेड CI/CD और Trivy स्कैनिंग, रिलीज़ साइकिल 45% तेज़।",
-    longDesc:
-      "Engineered zero-touch GitHub Actions & Jenkins pipelines for orelse.ai and ova.ngo—automating tests, Trivy vulnerability scans, Docker packaging, and cloud deployment.",
-    highlights: ["-45% release cycle time", "0 critical CVEs via Trivy", "Self-hosted runners"],
-    color: "#22C55E",
-    ring: "outer",
-    angleDeg: 344,
-    badge: "-45% release",
-  },
-  {
-    id: "prometheus",
-    name: "Prometheus",
-    category: "Monitoring & Alerting",
-    shortDesc: "PromQL telemetry, Node Exporter, Alertmanager & Grafana SLOs.",
-    shortDescHi: "PromQL टेलीमेट्री, Node Exporter, Alertmanager और Grafana डैशबोर्ड।",
-    longDesc:
-      "Built unified observability stacks with Prometheus, Node Exporter, kube-state-metrics, Alertmanager Slack/Email routing, and Grafana operational dashboards.",
-    highlights: ["Real-time pod telemetry", "PromQL alert rules", "Grafana p95 dashboards"],
-    color: "#E6522C",
-    ring: "outer",
-    angleDeg: 62,
-  },
-];
 
 export interface PortfolioProject {
   id: string;
   name: string;
   subtitle: string;
-  subtitleHi: string;
+  subtitleJa: string;
   scope: string;
-  scopeHi: string;
+  scopeJa: string;
   image: string;
+  url: string;
   featuredOnHome: boolean;
-  problem: string;
-  solution: string;
-  outcomes: string[];
-  tech: string[];
-  githubUrl: string;
-  liveUrl?: string;
+  location: string;
+  year: string;
+  summary: string;
+  highlights: string[];
+  outcome: string;
+  stack: string[];
+}
+
+export interface AppItem {
+  id: string;
+  name: string;
+  shortDesc: string;
+  shortDescJa: string;
+  longDesc: string;
+  icon: string;
+  platform: string;
+  orbitRing?: "inner" | "outer";
+  orbitAngle?: number;
+  features: string[];
+  accent: string;
+  status: string;
+}
+
+export interface Testimonial {
+  id: string;
+  quote: string;
+  quoteJa: string;
+  ownerPrefix: string;
+  ownerPrefixJa: string;
+  projectName: string;
+  projectId: string;
+  location: string;
+  locationJa: string;
+}
+
+export interface ServiceItem {
+  id: string;
+  title: string;
+  titleJa: string;
+  description: string;
+  descriptionJa: string;
+  bullets: string[];
+  ctaMessage: string;
+}
+
+export interface HobbyItem {
+  id: string;
+  title: string;
+  titleJa: string;
+  subtitle: string;
+  image: string;
+  isYoutube?: boolean;
+  story: string;
+  highlights: string[];
+  externalUrl: string;
+  externalLabel: string;
+}
+
+export interface FaqItem {
+  id: string;
+  q: string;
+  qJa: string;
+  a: string;
+  aJa: string;
+}
+
+export interface BlogPost {
+  id: string;
+  title: string;
+  category: string;
+  date: string;
+  readTime: string;
+  excerpt: string;
+  tags: string[];
+  body: string[];
 }
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     id: "gitops-cicd",
-    name: "GitOps CI/CD Pipeline",
-    subtitle: "Zero-touch Kubernetes & AWS ECR delivery with Trivy security gating",
-    subtitleHi: "Trivy सिक्योरिटी गेटिंग के साथ ज़ीरो-टच Kubernetes और AWS ECR पाइपलाइन",
-    scope: "DevOps · GitOps · K8s",
-    scopeHi: "DevOps · GitOps · K8s",
-    image: `${BASE_URL}images/site/setsuna-cover.webp`,
+    name: "End-to-End GitOps CI/CD Pipeline",
+    subtitle: "Microservices delivery on Kubernetes & AWS",
+    subtitleJa: "Kubernetes・AWS向けマイクロサービスGitOps CI/CD",
+    scope: "Docker, Kubernetes, GitHub Actions, AWS",
+    scopeJa: "Docker・Kubernetes・GitHub Actions・AWS",
+    image: `${import.meta.env.BASE_URL}images/site/project-gitops.svg`,
+    url: "https://github.com/Sujal06-B",
     featuredOnHome: true,
-    problem:
-      "Manual server deployments caused environment drift, slow release cycles, and unverified container images reaching production.",
-    solution:
-      "Engineered a zero-touch GitHub Actions pipeline that runs Trivy vulnerability scans on commit, builds <75MB multi-stage Docker images, pushes to AWS ECR, and triggers Kubernetes Rolling Updates behind NGINX Ingress.",
-    outcomes: [
-      "<75MB multi-stage Docker images",
-      "0 critical CVEs via Trivy gate",
-      "99.9% uptime with K8s HPA auto-scaling",
-      "Zero-downtime rolling updates",
+    location: "DevOps & Cloud Engineering",
+    year: "2025 – 2026",
+    summary:
+      "Zero-touch GitHub Actions pipeline triggered on commit with automated Trivy security scanning, lightweight multi-stage Docker images (<75MB), AWS ECR publishing, and Kubernetes Rolling Updates.",
+    highlights: [
+      "Automated Trivy vulnerability scanning on every commit before image push to AWS ECR",
+      "Multi-stage & distroless Docker builds keeping microservice images under 75MB",
+      "Kubernetes Deployments with ClusterIP networking and NGINX Ingress custom domain routing",
+      "Horizontal Pod Autoscaling (HPA), resource limits, and Readiness/Liveness probes",
     ],
-    tech: ["Docker", "Kubernetes", "GitHub Actions", "AWS ECR", "Trivy", "NGINX Ingress"],
-    githubUrl: "https://github.com/Sujal06-B",
+    outcome: "Sustained 99.9% uptime and zero-downtime resilience during simulated peak traffic loads.",
+    stack: ["Docker", "Kubernetes", "GitHub Actions", "AWS ECR", "Trivy", "NGINX Ingress"],
   },
   {
-    id: "aws-vpc-iac",
-    name: "AWS 3-Tier VPC Stack (IaC)",
-    subtitle: "Modular Terraform HCL & Ansible server hardening across 2 AZs",
-    subtitleHi: "2 AZ में मॉड्यूलर Terraform HCL और Ansible सर्वर हार्डनिंग",
-    scope: "Terraform · Ansible · AWS",
-    scopeHi: "Terraform · Ansible · AWS",
-    image: `${BASE_URL}images/site/akbar-cover.webp`,
+    id: "aws-iac-vpc",
+    name: "Automated AWS 3-Tier VPC Stack",
+    subtitle: "Infrastructure as Code with Terraform & Ansible",
+    subtitleJa: "Terraform・AnsibleによるAWS 3層VPC自動化",
+    scope: "Terraform, AWS, Ansible, Linux",
+    scopeJa: "Terraform・AWS・Ansible・Linux",
+    image: `${import.meta.env.BASE_URL}images/site/project-iac.svg`,
+    url: "https://github.com/Sujal06-B",
     featuredOnHome: true,
-    problem:
-      "Click-ops AWS networking setup across availability zones was error-prone, undocumented, and impossible to reproduce reliably across environments.",
-    solution:
-      "Authored modular Terraform (HCL) templates provisioning a 3-tier VPC across 2 Availability Zones with Public/Private Subnets, NAT & Internet Gateways, S3 + DynamoDB state locking, and Ansible EC2 hardening playbooks.",
-    outcomes: [
-      "2 Availability Zones high-availability",
-      "S3 + DynamoDB remote state locking",
-      "Automated Docker & firewall hardening",
-      "Reproducible infrastructure in minutes",
+    location: "Cloud Infrastructure",
+    year: "2025",
+    summary:
+      "Reusable Terraform (HCL) modules provisioning a production 3-tier AWS VPC across 2 Availability Zones, paired with S3/DynamoDB remote state locking and Ansible EC2 configuration.",
+    highlights: [
+      "Modular Terraform HCL provisioning Public/Private Subnets, NAT Gateways, IGW, and Route Tables across 2 AZs",
+      "Remote Terraform state locking with AWS S3 and DynamoDB to prevent concurrent state corruption",
+      "Automated Ansible playbooks configuring EC2 instances with Docker runtimes and firewall hardening",
     ],
-    tech: ["Terraform", "AWS VPC / EC2", "AWS S3 & DynamoDB", "Ansible", "Linux"],
-    githubUrl: "https://github.com/Sujal06-B",
+    outcome: "Reproducible multi-AZ production cloud infrastructure provisioned in minutes.",
+    stack: ["Terraform", "AWS VPC", "S3 & DynamoDB", "Ansible", "EC2", "Linux"],
   },
   {
     id: "rice-guard-ai",
-    name: "Rice Guard AI Microservice",
-    subtitle: "Published JSRI Vol. 12(3) research — <200ms containerized ML API on AWS",
-    subtitleHi: "प्रकाशित JSRI शोध — AWS पर <200ms कंटेनराइज़्ड ML API",
-    scope: "Docker · Django · ML",
-    scopeHi: "Docker · Django · ML",
-    image: `${BASE_URL}images/site/troose-cover.webp`,
+    name: "Rice Guard AI",
+    subtitle: "Containerized cloud model serving & JSRI paper",
+    subtitleJa: "コンテナ化AIモデル推論基盤（JSRI論文掲載）",
+    scope: "Python, Django, Docker, AWS",
+    scopeJa: "Python・Django・Docker・AWS",
+    image: `${import.meta.env.BASE_URL}images/site/project-riceguard.svg`,
+    url: "https://github.com/Sujal06-B",
     featuredOnHome: true,
-    problem:
-      "Farmers and field researchers lacked fast, accurate crop disease diagnosis, and heavy deep-learning ensembles struggled on low-memory servers.",
-    solution:
-      "Fused MobileNetV2, DenseNet121, and ResNet50V2 into a 90%-accuracy ensemble and packaged it into an optimized Docker container serving a high-throughput Django REST API on AWS.",
-    outcomes: [
-      "90% accuracy across 3,798 field images",
-      "<200ms inference latency on 4GB RAM",
-      "Published in JSRI Vol. 12(3), March 2026",
-      "15 FPS offline Android edge prototype",
+    location: "JSRI Vol. 12(3) · March 2026",
+    year: "2025 – 2026",
+    summary:
+      "Hybrid deep learning ensemble fusing MobileNetV2, DenseNet121, and ResNet50V2 (90% accuracy across 3,798 field images), packaged into an optimized Docker container and Django REST API.",
+    highlights: [
+      "Published peer-reviewed paper in Journal of Science Research International (JSRI), Vol. 12(3), March 2026",
+      "90% classification accuracy across 3,798 real-world crop leaf images (6 classes)",
+      "High-throughput Django REST API delivering predictions with <200ms inference latency",
+      "Edge-optimized Android prototype running at 15 FPS for offline field diagnosis",
     ],
-    tech: ["Python", "Django", "Docker", "TensorFlow", "PyTorch", "AWS"],
-    githubUrl: "https://github.com/Sujal06-B",
+    outcome: "Slashed agricultural disease diagnosis time from days to under 200ms.",
+    stack: ["Python", "Django", "Docker", "TensorFlow/PyTorch", "AWS"],
   },
   {
-    id: "k8s-observability",
-    name: "K8s Observability Stack",
-    subtitle: "Prometheus, PromQL, Alertmanager & Grafana SLO dashboards",
-    subtitleHi: "Prometheus, PromQL, Alertmanager और Grafana SLO डैशबोर्ड",
-    scope: "SRE · Prometheus · Grafana",
-    scopeHi: "SRE · Prometheus · Grafana",
-    image: `${BASE_URL}images/site/posflex-cover.webp`,
+    id: "orelse-platforms",
+    name: "ORELSE & OVA.NGO Platforms",
+    subtitle: "Production MERN apps & CI/CD automation",
+    subtitleJa: "MERN本番プラットフォーム＆CI/CD自動化",
+    scope: "MERN Stack, GitHub Actions, Nginx, EC2",
+    scopeJa: "MERN・GitHub Actions・Nginx・EC2",
+    image: `${import.meta.env.BASE_URL}images/site/project-orelse.svg`,
+    url: "https://orelse.ai",
     featuredOnHome: true,
-    problem:
-      "Containerized microservices failed silently under memory pressure without centralized metrics, pod-level visibility, or automated incident alerts.",
-    solution:
-      "Deployed Prometheus with Node Exporter and kube-state-metrics, configured custom PromQL alert rules in Alertmanager, and built Grafana operational dashboards tracking CPU, memory, and HTTP p95 latency.",
-    outcomes: [
-      "Real-time pod & node telemetry",
-      "Automated Slack/Email alert routing",
-      "Sub-minute anomaly detection",
-      "Unified Grafana SLO dashboards",
+    location: "ORELSE Private Limited · Kolhapur / Hybrid",
+    year: "2024 – Present",
+    summary:
+      "Engineered core web platforms (orelse.ai, ova.ngo) and automated GitHub Actions CI/CD workflows, Docker Compose multi-service parity, Nginx reverse proxies, and Certbot SSL/TLS.",
+    highlights: [
+      "Automated testing, Docker packaging, and cloud deployment via GitHub Actions",
+      "Containerized multi-service MERN apps achieving 100% dev-to-prod environment parity",
+      "Managed AWS EC2 Linux VMs with Nginx reverse proxy, Certbot SSL/TLS, and Bash backup cron jobs",
+      "Enforced trunk-based Git workflows, branch protection rules, and zero-downtime releases",
     ],
-    tech: ["Prometheus", "Grafana", "Kubernetes", "Docker", "Alertmanager", "Linux"],
-    githubUrl: "https://github.com/Sujal06-B",
+    outcome: "Reduced release cycle duration by 45% across production web platforms.",
+    stack: ["React.js", "Node.js", "MongoDB", "Docker", "GitHub Actions", "AWS EC2"],
   },
   {
-    id: "hospitality-web",
-    name: "Responsive Hospitality App",
-    subtitle: "95+ Lighthouse mobile score React.js + Tailwind SPA with automated HTTPS",
-    subtitleHi: "95+ Lighthouse स्कोर वाला रिस्पॉन्सिव React.js + Tailwind वेब ऐप",
-    scope: "MERN · React · Full-Stack",
-    scopeHi: "MERN · React · Full-Stack",
-    image: `${BASE_URL}images/site/taj-cover.webp`,
+    id: "cornerreach",
+    name: "CornerReach",
+    subtitle: "Production full-stack web features",
+    subtitleJa: "本番フルスタックWeb機能開発",
+    scope: "React.js, Node.js, REST APIs, WCAG",
+    scopeJa: "React.js・Node.js・REST API・WCAG",
+    image: `${import.meta.env.BASE_URL}images/site/project-cornerreach.svg`,
+    url: "https://cornerreach.com",
     featuredOnHome: false,
-    problem:
-      "Local hospitality businesses relied on slow, non-responsive templates with poor mobile performance and high bounce rates.",
-    solution:
-      "Designed and built a React.js + Tailwind CSS single-page application featuring dynamic room galleries, interactive booking inquiries, persistent dark mode, and automated GitHub Pages HTTPS deployment.",
-    outcomes: [
-      "95+ Google Lighthouse mobile score",
-      "<1s initial page render",
-      "WCAG-compliant accessible UI",
-      "Automated HTTPS deployment",
+    location: "ORELSE Private Limited",
+    year: "2024",
+    summary:
+      "Contributed production full-stack features to cornerreach.com, building reusable React component libraries, secure RESTful API endpoints, and 100% WCAG-accessible interfaces.",
+    highlights: [
+      "Reusable React component library with cross-browser consistency",
+      "Secure RESTful API endpoints for dynamic client data handling",
+      "100% WCAG accessibility compliance across desktop and mobile viewports",
     ],
-    tech: ["React.js", "Tailwind CSS", "JavaScript", "GitHub Pages"],
-    githubUrl: "https://github.com/Sujal06-B",
-    liveUrl: "https://sujal06-b.github.io",
+    outcome: "Delivered accessible, maintainable production features in an agile startup team.",
+    stack: ["React.js", "Express.js", "MongoDB", "RESTful APIs", "WCAG"],
+  },
+  {
+    id: "hospitality-app",
+    name: "Responsive Hospitality Web App",
+    subtitle: "High-speed React & Tailwind SPA",
+    subtitleJa: "高速React・TailwindホスピタリティSPA",
+    scope: "React.js, Tailwind CSS, Performance",
+    scopeJa: "React.js・Tailwind CSS・高速化",
+    image: `${import.meta.env.BASE_URL}images/site/project-hospitality.svg`,
+    url: "https://sujal06-b.github.io",
+    featuredOnHome: false,
+    location: "GitHub Pages",
+    year: "2024",
+    summary:
+      "Designed and deployed a responsive single-page hospitality application featuring dynamic room galleries, interactive booking inquiries, and persistent dark mode.",
+    highlights: [
+      "Dynamic room galleries and interactive booking inquiry workflows",
+      "Persistent dark mode with zero layout shift and optimized assets",
+      "95+ Google Lighthouse mobile score and sub-1s initial page render",
+    ],
+    outcome: "Achieved 95+ Lighthouse mobile performance and sub-second first render.",
+    stack: ["React.js", "Tailwind CSS", "JavaScript", "HTML5", "GitHub Pages"],
   },
 ];
 
-export interface ServiceItem {
-  id: string;
-  title: string;
-  titleHi: string;
-  desc: string;
-  descHi: string;
-  details: string[];
-}
+export const APPS_LIST: AppItem[] = [
+  {
+    id: "aws-cloud",
+    name: "AWS Cloud",
+    shortDesc: "EC2, S3, IAM, VPC, ECR, Route 53 & CloudWatch production infrastructure.",
+    shortDescJa: "EC2・S3・IAM・VPC・ECR・Route 53によるAWSクラウド基盤。",
+    longDesc:
+      "Hands-on production experience provisioning and administering multi-AZ AWS VPCs, EC2 Linux servers, S3/DynamoDB remote backends, IAM policies, ECR container registries, and Route 53 DNS.",
+    icon: `${import.meta.env.BASE_URL}images/site/stack-aws.svg`,
+    platform: "Cloud & Infrastructure",
+    orbitRing: "outer",
+    orbitAngle: 62,
+    features: [
+      "3-tier VPC architecture across multiple Availability Zones",
+      "EC2 Linux server administration with Nginx & Certbot SSL/TLS",
+      "ECR image registries, IAM least-privilege roles & CloudWatch monitoring",
+    ],
+    accent: "#FF9900",
+    status: "Production",
+  },
+  {
+    id: "docker-k8s",
+    name: "Docker & K8s",
+    shortDesc: "Multi-stage distroless containers (<75MB) and Kubernetes HPA orchestration.",
+    shortDescJa: "マルチステージDockerとKubernetes HPAオーケストレーション。",
+    longDesc:
+      "Containerizing multi-service MERN and Python/Django applications with Docker Compose and deploying resilient workloads onto Kubernetes using Deployments, ClusterIP, NGINX Ingress, and HPA.",
+    icon: `${import.meta.env.BASE_URL}images/site/stack-k8s.svg`,
+    platform: "Containers & Orchestration",
+    orbitRing: "inner",
+    orbitAngle: 70,
+    features: [
+      "Multi-stage & distroless Dockerfiles (<75MB images) with 100% dev/prod parity",
+      "Kubernetes Rolling Updates, ConfigMaps, Secrets & NGINX Ingress",
+      "Horizontal Pod Autoscaling (HPA) with Readiness & Liveness probes",
+    ],
+    accent: "#2563EB",
+    status: "Production",
+  },
+  {
+    id: "terraform-ansible",
+    name: "Terraform",
+    shortDesc: "Modular HCL provisioning with S3/DynamoDB locking and Ansible playbooks.",
+    shortDescJa: "Terraform HCLとAnsibleによるInfrastructure as Code。",
+    longDesc:
+      "Automating cloud infrastructure provisioning and server configuration using reusable Terraform modules, remote state locking, and Ansible roles for firewall hardening and runtime setup.",
+    icon: `${import.meta.env.BASE_URL}images/site/stack-tf.svg`,
+    platform: "Infrastructure as Code",
+    orbitRing: "outer",
+    orbitAngle: 244,
+    features: [
+      "Reusable Terraform HCL modules for VPC, subnets, NAT & routing",
+      "Remote state locking via AWS S3 + DynamoDB",
+      "Ansible playbooks for automated EC2 Docker & security hardening",
+    ],
+    accent: "#7C3AED",
+    status: "IaC",
+  },
+  {
+    id: "github-actions",
+    name: "CI/CD",
+    shortDesc: "Zero-touch GitHub Actions & Jenkins pipelines with Trivy security scanning.",
+    shortDescJa: "GitHub Actions・Jenkins・TrivyによるゼロタッチCI/CD。",
+    longDesc:
+      "Building automated CI/CD pipelines using GitHub Actions (workflows, self-hosted runners, matrix builds) and Jenkins declarative pipelines, cutting release cycle duration by 45%.",
+    icon: `${import.meta.env.BASE_URL}images/site/stack-cicd.svg`,
+    platform: "CI/CD & Automation",
+    orbitRing: "inner",
+    orbitAngle: 170,
+    features: [
+      "Automated testing, Trivy vulnerability scanning & Docker builds",
+      "Self-hosted runners & zero-downtime cloud deployments",
+      "Prometheus & Grafana operational dashboards and Alertmanager rules",
+    ],
+    accent: "#0EA5E9",
+    status: "45% Faster",
+  },
+  {
+    id: "mern-stack",
+    name: "MERN Stack",
+    shortDesc: "React.js, Node.js, Express.js & MongoDB full-stack web applications.",
+    shortDescJa: "React・Node.js・Express・MongoDBフルスタック開発。",
+    longDesc:
+      "Full-stack JavaScript/TypeScript engineering for production platforms including orelse.ai, ova.ngo, and cornerreach.com, with reusable React UI systems, Tailwind CSS, and RESTful APIs.",
+    icon: `${import.meta.env.BASE_URL}images/site/stack-mern.svg`,
+    platform: "Full-Stack Web",
+    orbitRing: "inner",
+    orbitAngle: 252,
+    features: [
+      "Responsive React.js & Tailwind CSS interfaces (95+ Lighthouse scores)",
+      "Node.js & Express.js RESTful APIs with MongoDB & MySQL",
+      "100% WCAG accessibility and trunk-based Git workflows",
+    ],
+    accent: "#10B981",
+    status: "Full-Stack",
+  },
+  {
+    id: "rice-guard-stack",
+    name: "Python & AI",
+    shortDesc: "Django REST APIs & containerized ensemble ML serving (<200ms latency).",
+    shortDescJa: "Python・Djangoによる高速AIモデル推論API（200ms未満）。",
+    longDesc:
+      "Combining Python/Django backend engineering with applied deep learning (TensorFlow, Keras, PyTorch, CNN ensembles) to serve real-time computer vision inference in production Docker containers.",
+    icon: `${import.meta.env.BASE_URL}images/site/stack-ai.svg`,
+    platform: "Python & ML Serving",
+    orbitRing: "outer",
+    orbitAngle: 344,
+    features: [
+      "Hybrid CNN ensemble (MobileNetV2, DenseNet121, ResNet50V2) at 90% accuracy",
+      "High-throughput Django REST API with <200ms inference latency",
+      "Published peer-reviewed research in JSRI Vol. 12(3), March 2026",
+    ],
+    accent: "#6366F1",
+    status: "Published",
+  },
+];
+
+export const TESTIMONIALS: Testimonial[] = [
+  {
+    id: "orelse-impact",
+    quote:
+      "Engineered automated GitHub Actions CI/CD workflows for core web platforms (orelse.ai, ova.ngo), automating testing, Docker image packaging, and cloud deployment - cutting release cycle duration by 45% with 100% dev-to-prod parity.",
+    quoteJa:
+      "orelse.aiやova.ngo向けにGitHub Actions CI/CDワークフローを構築し、テスト・Dockerパッケージング・クラウドデプロイを自動化。リリースサイクルを45%短縮しました。",
+    ownerPrefix: "Production Impact at",
+    ownerPrefixJa: "実務実績：",
+    projectName: "ORELSE Private Limited",
+    projectId: "orelse-platforms",
+    location: "Software Developer & DevOps Intern (2024 – Present)",
+    locationJa: "ソフトウェア開発＆DevOpsインターン（2024 – 現在）",
+  },
+  {
+    id: "jsri-publication",
+    quote:
+      "Published peer-reviewed research in Journal of Science Research International (JSRI, Vol. 12(3), March 2026) for Rice Guard AI - achieving 90% accuracy across 3,798 field images with a <200ms containerized Django REST API.",
+    quoteJa:
+      "Rice Guard AIの研究論文がJSRI Vol. 12(3)（2026年3月）に掲載。3,798枚の画像で90%の精度と200ms未満のコンテナ推論APIを実現しました。",
+    ownerPrefix: "Published Research ·",
+    ownerPrefixJa: "査読付き論文：",
+    projectName: "Rice Guard AI",
+    projectId: "rice-guard-ai",
+    location: "JSRI Vol. 12(3) · March 2026",
+    locationJa: "国際科学技術研究ジャーナル（2026年3月）",
+  },
+  {
+    id: "technoparv-award",
+    quote:
+      "1st Place Winner (Gold) at the State-Level Web Design Championship (Technoparv-2025), outperforming 60+ collegiate teams, plus 1st Place at Tech-Fusion 2025 and Runner-Up at Elite Coders C/C++ State Competition.",
+    quoteJa:
+      "州レベルのWebデザイン選手権（Technoparv-2025）で60以上の大学チームを抑えて優勝（金賞）。Tech-Fusion 2025でも1位を獲得しました。",
+    ownerPrefix: "State Champion ·",
+    ownerPrefixJa: "州大会優勝：",
+    projectName: "Technoparv-2025",
+    projectId: "hospitality-app",
+    location: "60+ Competing College Teams · Kolhapur, MH",
+    locationJa: "60以上の大学チームが参加・マハラシュトラ州",
+  },
+];
 
 export const SERVICES: ServiceItem[] = [
   {
-    id: "cicd",
-    title: "CI/CD & GitOps",
-    titleHi: "CI/CD और GitOps",
-    desc: "Automated GitHub Actions & Jenkins pipelines with Trivy security gating and zero-downtime rollouts.",
-    descHi: "Trivy सुरक्षा और ज़ीरो-डाउनटाइम रोलआउट के साथ स्वचालित GitHub Actions और Jenkins पाइपलाइन।",
-    details: [
-      "45% faster release cycles engineered at ORELSE Private Limited",
-      "Automated linting, unit tests, Trivy CVE scans, and AWS ECR pushes",
-      "Trunk-based Git workflows with branch protection and rolling updates",
+    id: "cicd-devops",
+    title: "CI/CD & Container Orchestration",
+    titleJa: "CI/CD・コンテナオーケストレーション",
+    description:
+      "Zero-touch GitHub Actions & Jenkins pipelines, multi-stage Docker builds, and Kubernetes HPA.",
+    descriptionJa:
+      "GitHub Actions・Jenkinsの自動化、軽量Dockerビルド、Kubernetes HPAによる高可用運用。",
+    bullets: [
+      "Automated build, test & Trivy security vulnerability scanning on every commit",
+      "Lightweight multi-stage & distroless Docker images (<75MB) pushed to AWS ECR",
+      "Kubernetes Deployments with Rolling Updates, NGINX Ingress & Horizontal Pod Autoscaling",
+      "Prometheus (PromQL, Exporters, Alertmanager) & Grafana operational dashboards",
     ],
+    ctaMessage:
+      "Hi Sujal,\nI'd like to connect regarding DevOps / CI/CD & Kubernetes engineering.\nDetails: ",
   },
   {
     id: "cloud-iac",
-    title: "AWS & Terraform IaC",
-    titleHi: "AWS और Terraform IaC",
-    desc: "Reproducible 3-tier AWS VPCs, IAM security, EC2/EKS compute, and Ansible server hardening.",
-    descHi: "पुनः प्रयोज्य 3-टियर AWS VPC, IAM सुरक्षा, EC2/EKS और Ansible सर्वर हार्डनिंग।",
-    details: [
-      "Modular Terraform (HCL) with S3 + DynamoDB remote state locking",
-      "Nginx reverse proxies, Certbot SSL/TLS automation, and Bash cron backups",
-      "Multi-AZ networking with Public/Private subnets and NAT Gateways",
+    title: "AWS Cloud & Infrastructure as Code",
+    titleJa: "AWSクラウド・Infrastructure as Code",
+    description:
+      "Modular Terraform HCL, S3/DynamoDB state locking, Ansible provisioning, and Linux hardening.",
+    descriptionJa:
+      "Terraform HCLモジュール設計、S3/DynamoDBステートロック、AnsibleによるEC2自動構築。",
+    bullets: [
+      "Production 3-tier AWS VPCs across multiple Availability Zones (EC2, S3, IAM, Route 53)",
+      "Remote Terraform state locking with S3 & DynamoDB for safe team workflows",
+      "Ansible playbooks for automated Docker runtime setup & firewall hardening",
+      "Nginx reverse proxy routing, Certbot SSL/TLS automation & Bash backup cron jobs",
     ],
+    ctaMessage:
+      "Hi Sujal,\nI'd like to discuss AWS cloud architecture or Terraform / Ansible automation.\nDetails: ",
   },
   {
-    id: "containers",
-    title: "Docker & Kubernetes",
-    titleHi: "Docker और Kubernetes",
-    desc: "Lightweight distroless containers and self-healing K8s clusters with HPA auto-scaling.",
-    descHi: "हल्के डिस्ट्रोलेस कंटेनर और HPA ऑटो-स्केलिंग के साथ सेल्फ-हीलिंग Kubernetes क्लस्टर।",
-    details: [
-      "Multi-stage Dockerfiles (<75MB) and Docker Compose local-to-prod parity",
-      "Kubernetes Deployments, NGINX Ingress, Readiness Probes & HPA",
-      "Prometheus, PromQL, Alertmanager, and Grafana cluster observability",
+    id: "fullstack-ai",
+    title: "Full-Stack MERN & Python/AI Serving",
+    titleJa: "MERNフルスタック・Python/AI推論基盤",
+    description:
+      "Production React/Node.js web apps, Django REST APIs, and low-latency containerized ML models.",
+    descriptionJa:
+      "React/Node.js本番アプリ開発、Django REST API、コンテナ化された低遅延ML推論サービス。",
+    bullets: [
+      "Responsive React.js & Tailwind CSS applications with 95+ Lighthouse scores & WCAG compliance",
+      "Node.js, Express.js & MongoDB / MySQL backends with clean RESTful APIs",
+      "Python & Django REST APIs serving containerized deep learning models (<200ms latency)",
+      "Trunk-based Git workflows, branch protection & zero-downtime releases",
     ],
-  },
-  {
-    id: "mern",
-    title: "MERN & Python Systems",
-    titleHi: "MERN और Python सिस्टम",
-    desc: "Production full-stack web apps and REST APIs built to run cleanly on cloud infrastructure.",
-    descHi: "क्लाउड इन्फ्रास्ट्रक्चर पर चलने वाले प्रोडक्शन MERN और Python/Django वेब एप्लिकेशन।",
-    details: [
-      "Production contributions to orelse.ai, ova.ngo, and cornerreach.com",
-      "React.js, Node.js, Express.js, MongoDB, Python, Django & MySQL",
-      "Containerized ML model serving (<200ms latency, JSRI published)",
-    ],
+    ctaMessage:
+      "Hi Sujal,\nI'd like to discuss a Full-Stack (MERN / Python) or AI engineering role/project.\nDetails: ",
   },
 ];
 
-export interface SkillGroup {
-  id: string;
-  category: string;
-  title: string;
-  description: string;
-  chips: string[];
-}
-
-export const SKILL_GROUPS: SkillGroup[] = [
+export const HOW_IT_WORKS_STEPS = [
   {
-    id: "cloud",
-    category: "Infrastructure",
-    title: "Cloud & Linux Systems",
-    description: "Provisioning secure virtual networks, IAM policies, object storage, and automated Linux servers.",
-    chips: ["AWS EC2", "AWS S3", "IAM & VPC", "AWS ECR", "Route 53", "CloudWatch", "Linux (Ubuntu/Debian)", "Bash Scripting"],
+    num: "1",
+    title: "Architect & Plan",
+    titleJa: "設計・要件定義",
+    desc: "Map system boundaries, AWS VPC topology, and service contracts.",
+    descJa: "システム境界、AWS VPC構成、API仕様を明確に設計します。",
   },
   {
-    id: "containers",
-    category: "Runtime",
-    title: "Containers & Orchestration",
-    description: "Building lightweight distroless images and orchestrating auto-scaling, self-healing workloads.",
-    chips: ["Docker", "Multi-stage Builds", "Docker Compose", "Distroless Images", "Kubernetes Pods", "Deployments & Services", "NGINX Ingress", "HPA"],
+    num: "2",
+    title: "Provision with IaC",
+    titleJa: "IaCによる基盤構築",
+    desc: "Codify cloud infrastructure in Terraform modules and Ansible roles.",
+    descJa: "TerraformモジュールとAnsibleで再現可能なインフラを構築。",
   },
   {
-    id: "cicd",
-    category: "Delivery",
-    title: "CI/CD & Security Scanning",
-    description: "Zero-touch automated pipelines with vulnerability gating, artifact signing, and rolling updates.",
-    chips: ["GitHub Actions", "Self-hosted Runners", "Jenkins Pipelines", "Trivy Scanning", "Git / Hooks"],
+    num: "3",
+    title: "Containerize & Automate",
+    titleJa: "コンテナ化・CI/CD自動化",
+    desc: "Build <75MB Docker images with Trivy scans and GitHub Actions.",
+    descJa: "軽量Dockerビルド、Trivy脆弱性検査、GitHub Actionsを統合。",
   },
   {
-    id: "iac",
-    category: "Provisioning",
-    title: "Infrastructure as Code (IaC)",
-    description: "Modular Terraform architectures with remote state locking and Ansible configuration management.",
-    chips: ["Terraform (HCL)", "Ansible Roles", "AWS S3 & DynamoDB", "Nginx Reverse Proxy", "Certbot SSL/TLS"],
-  },
-  {
-    id: "observability",
-    category: "Reliability",
-    title: "Monitoring & Observability",
-    description: "Real-time cluster telemetry, PromQL alerting rules, and operational health dashboards.",
-    chips: ["Prometheus", "PromQL", "Node Exporter", "Alertmanager", "Grafana Dashboards"],
-  },
-  {
-    id: "fullstack",
-    category: "Application",
-    title: "Full-Stack & APIs (MERN / Python)",
-    description: "Building production web apps and containerized REST microservices that run on the infrastructure.",
-    chips: ["Python", "JavaScript (ES6+)", "React.js", "Node.js", "Express.js", "MongoDB", "Django", "RESTful APIs", "MySQL", "Postman"],
+    num: "4",
+    title: "Deploy & Observe",
+    titleJa: "本番デプロイ・監視",
+    desc: "Roll out on Kubernetes / EC2 with Prometheus & Grafana alerts.",
+    descJa: "KubernetesやEC2へ無停止デプロイし、Prometheus/Grafanaで監視。",
   },
 ];
 
-export interface FeaturedCert {
-  id: string;
-  badge: string;
-  title: string;
-  issuer: string;
-  detail: string;
-  tech: string[];
-}
-
-export interface CertScan {
-  id: string;
-  title: string;
-  org: string;
-  detail: string;
-  score: string;
-  image: string;
-}
-
-export const CERTIFICATIONS = {
-  featured: [
-    {
-      id: "devops-z2h",
-      badge: "DevOps Bootcamp · 2026",
-      title: "DevOps Zero to Hero (Josh Batch)",
-      issuer: "Train With Shubham",
-      detail: "Hands-on training across Linux, Shell Scripting, Git, Docker, Kubernetes, Jenkins, Terraform, Ansible, AWS, Prometheus & Grafana.",
-      tech: ["Docker", "Kubernetes", "Terraform", "AWS"],
-    },
-    {
-      id: "jsri-paper",
-      badge: "Peer-Reviewed · March 2026",
-      title: "Published Scientific Researcher - JSRI Vol. 12(3)",
-      issuer: "Journal of Science Research International",
-      detail: "Co-authored and published Rice Guard AI research documenting containerized deep learning microservice deployment (<200ms latency).",
-      tech: ["Python", "Django", "Docker", "AWS"],
-    },
-    {
-      id: "technoparv-gold",
-      badge: "1st Place (Gold) · 2025",
-      title: "State-Level Web Design Championship",
-      issuer: "Technoparv-2025 · Dr. Ghali College",
-      detail: "Outperformed 60+ collegiate teams across Maharashtra in responsive UI architecture and live web engineering.",
-      tech: ["React.js", "Tailwind CSS", "JavaScript"],
-    },
-    {
-      id: "sarathi-diploma",
-      badge: "Gov. Diploma · 2023",
-      title: "Sarathi CSMS-DEEP Skill Development Diploma",
-      issuer: "MKCL · SARTHI Maharashtra",
-      detail: "Completed 4-module certification covering English & Business Communication (94%), IT Fundamentals (86%), and Advanced Web Designing (78%).",
-      tech: ["HTML5", "CSS3", "JavaScript"],
-    },
-  ] as FeaturedCert[],
-  scans: [
-    { id: "deep-diploma", title: "CSMS-DEEP Diploma", org: "MKCL · SARTHI", detail: "Full digital employability program (4 modules)", score: "Completed", image: `${BASE_URL}certificates/IMG20260812121325.jpg` },
-    { id: "mod1", title: "English, Communication & Soft Skills", org: "MKCL · SARTHI · Module I", detail: "CSMS-DEEP", score: "94%", image: `${BASE_URL}certificates/IMG20260812121330.jpg` },
-    { id: "mod2", title: "Basic Information Technology Skills", org: "MKCL · SARTHI · Module II", detail: "CSMS-DEEP", score: "86%", image: `${BASE_URL}certificates/IMG20260812121336.jpg` },
-    { id: "mod3", title: "Certificate in Web Designing", org: "MKCL · SARTHI · Module III", detail: "CSMS-DEEP", score: "73%", image: `${BASE_URL}certificates/IMG20260812121340.jpg` },
-    { id: "mod4", title: "Advanced Web Designing", org: "MKCL · SARTHI · Module IV", detail: "CSMS-DEEP", score: "78%", image: `${BASE_URL}certificates/IMG20260812121347.jpg` },
-    { id: "sacs", title: "SACS 2K26 - Code War & Reels", org: "Shivraj College, Gadhinglaj", detail: "National Level IT Competition · 13 Jan 2026", score: "Participated", image: `${BASE_URL}certificates/IMG20260812121505.jpg` },
-    { id: "technoparv", title: "TECHNOPARV 2K25 - 1st Place", org: "Dr. Ghali College, Gadhinglaj", detail: "State Level Webpage Designing Championship (60+ teams)", score: "1st Place", image: `${BASE_URL}certificates/IMG20260812121516.jpg` },
-    { id: "comp-a", title: "Tech-Fusion 2025 - 1st Place", org: "State Level Competition", detail: "Web Design & Technical PPT Presentation", score: "1st Place", image: `${BASE_URL}certificates/IMG20260812121521.jpg` },
-    { id: "comp-b", title: "Elite Coders State Competition", org: "Sant Gajanan Maharaj College", detail: "C & C++ Programming", score: "2nd Place", image: `${BASE_URL}certificates/IMG20260812121531.jpg` },
-    { id: "rice-conf", title: "AI Conference - Rice Guard AI", org: "Ajara Mahavidyalaya", detail: "National Conference on AI in Life Sciences · Feb 2026", score: "Presented", image: `${BASE_URL}certificates/IMG20260812121538.jpg` },
-    { id: "comp-c", title: "Technical Competition Credential", org: "State / College Event", detail: "Additional recognition document", score: "Award", image: `${BASE_URL}certificates/IMG20260812121554.jpg` },
-  ] as CertScan[],
-};
-
-export interface OpenSourceItem {
-  id: string;
-  repo: string;
-  type: string;
-  status: string;
-  title: string;
-  summary: string;
-  tech: string[];
-  href: string;
-}
-
-export const OPEN_SOURCE_ITEMS: OpenSourceItem[] = [
+export const HOBBIES: HobbyItem[] = [
   {
-    id: "oss-1",
-    repo: "kubernetes/website",
-    type: "Documentation & Manifests",
-    status: "Demo · Merged",
-    title: "Clarified HPA v2 target metrics & readiness probe examples",
-    summary: "Updated horizontal pod autoscaler YAML examples with explicit resource request baselines for predictable scaling.",
-    tech: ["Kubernetes", "Docker"],
-    href: "https://github.com/Sujal06-B",
+    id: "web-design-champ",
+    title: "State Web Design Champion",
+    titleJa: "州Webデザイン大会 優勝",
+    subtitle: "1st Place (Gold) · Technoparv-2025",
+    image: `${import.meta.env.BASE_URL}images/site/hobby-webdesign.svg`,
+    story:
+      "Won 1st Place (Gold) at the State-Level Web Design Championship at Technoparv-2025 outperforming 60+ collegiate teams, as well as 1st Place at Tech-Fusion 2025 for Web Design & Technical PPT.",
+    highlights: [
+      "1st Place Winner (Gold) at Technoparv-2025 across 60+ competing college teams",
+      "1st Place Winner at Tech-Fusion 2025 (Web Design & Technical PPT)",
+      "Government Diploma (Sarathi) in Advanced Web Designing & Business Communication",
+    ],
+    externalUrl: "https://sujal06-b.github.io",
+    externalLabel: "View Portfolio",
   },
   {
-    id: "oss-2",
-    repo: "terraform-aws-modules/terraform-aws-vpc",
-    type: "IaC Module",
-    status: "Demo · PR",
-    title: "Added S3 + DynamoDB remote backend bootstrap example",
-    summary: "Contributed a minimal, copy-pasteable remote state locking configuration snippet for multi-AZ 3-tier VPC deployments.",
-    tech: ["Terraform", "AWS"],
-    href: "https://github.com/Sujal06-B",
+    id: "ai-research",
+    title: "Published AI Researcher",
+    titleJa: "AI研究論文の出版",
+    subtitle: "JSRI Vol. 12(3) · March 2026",
+    image: `${import.meta.env.BASE_URL}images/site/hobby-research.svg`,
+    story:
+      "Authored and published a peer-reviewed research paper in the Journal of Science Research International (JSRI) documenting Rice Guard AI - a hybrid CNN ensemble deployed as a <200ms cloud microservice.",
+    highlights: [
+      "90% classification accuracy across 3,798 real-world crop leaf images",
+      "Hybrid MobileNetV2 + DenseNet121 + ResNet50V2 dual-pooling architecture",
+      "Edge-optimized Android prototype running at 15 FPS offline",
+    ],
+    externalUrl: "https://github.com/Sujal06-B",
+    externalLabel: "Explore GitHub",
   },
   {
-    id: "oss-3",
-    repo: "aquasecurity/trivy-action",
-    type: "CI/CD Workflow",
-    status: "Demo · Merged",
-    title: "Multi-stage Node/MERN container scan workflow template",
-    summary: "Shared a reusable GitHub Actions workflow failing builds on CRITICAL CVEs before pushing images to AWS ECR.",
-    tech: ["GitHub Actions", "Trivy", "Docker"],
-    href: "https://github.com/Sujal06-B",
+    id: "devops-bootcamp",
+    title: "DevOps Zero to Hero",
+    titleJa: "DevOps Zero to Hero修了",
+    subtitle: "Train With Shubham · 2026",
+    image: `${import.meta.env.BASE_URL}images/site/hobby-devops.svg`,
+    story:
+      "Completed intensive hands-on training in Linux administration, Shell scripting, Git/GitHub, Docker, Kubernetes, Jenkins, Terraform, Ansible, AWS, and Prometheus & Grafana observability.",
+    highlights: [
+      "End-to-end GitOps CI/CD pipelines with Trivy security scanning",
+      "Multi-AZ AWS 3-tier VPC provisioning with Terraform & Ansible",
+      "Kubernetes HPA auto-scaling, Ingress routing & Prometheus alerting",
+    ],
+    externalUrl: "https://github.com/Sujal06-B",
+    externalLabel: "See DevOps Repos",
   },
   {
-    id: "oss-4",
-    repo: "Sujal06-B/devops-starter-kit",
-    type: "Maintainer",
-    status: "Demo · Active",
-    title: "Production Docker Compose + Nginx + Certbot boilerplate",
-    summary: "Open-source Linux VPS deployment starter with automated SSL renewal, log rotation cron, and Prometheus exporters.",
-    tech: ["Nginx", "Linux", "Bash", "Prometheus"],
-    href: "https://github.com/Sujal06-B",
+    id: "competitive-coding",
+    title: "C/C++ & Linux Internals",
+    titleJa: "C/C++競技プログラミング＆Linux",
+    subtitle: "Elite Coders State Runner-Up",
+    image: `${import.meta.env.BASE_URL}images/site/hobby-coding.svg`,
+    story:
+      "Secured 2nd Place (Runner-Up) at the Elite Coders State Competition in C & C++ (Sant Gajanan Maharaj College), backed by deep academic focus on Operating Systems, Computer Networks, and Linux Internals.",
+    highlights: [
+      "2nd Place Runner-Up in State-Level C & C++ Competition",
+      "B.Sc Computer Science coursework in OS, Networks, DBMS & Algorithms",
+      "Daily Linux CLI, Bash automation, and system hardening practice",
+    ],
+    externalUrl: "https://linkedin.com/in/sujalbolke",
+    externalLabel: "Connect on LinkedIn",
   },
 ];
-
-export const EXPERIENCE_DATA = {
-  role: "Software Developer & DevOps Intern",
-  company: "ORELSE Private Limited",
-  meta: "2024 – Present · Kolhapur / Hybrid",
-  sites: ["orelse.ai", "ova.ngo", "cornerreach.com"],
-  bullets: [
-    "Engineered automated GitHub Actions CI/CD workflows for core web platforms (orelse.ai, ova.ngo), automating testing, Docker image packaging, and cloud deployment—reducing release cycle duration by 45%.",
-    "Containerized multi-service MERN applications using multi-stage Dockerfiles and Docker Compose, achieving 100% environment parity between local development and production servers.",
-    "Managed Linux virtual machines (AWS EC2); configured Nginx reverse proxy routing, SSL/TLS automation with Certbot, and automated Bash cron jobs for log rotation and database backups.",
-    "Contributed production features to orelse.ai, ova.ngo, and cornerreach.com while enforcing trunk-based Git workflows, branch protection rules, and code reviews for zero-downtime releases.",
-  ],
-  journey: [
-    {
-      id: "learn",
-      label: "Foundations",
-      year: "2023",
-      title: "B.Sc. Computer Science Foundations",
-      points: [
-        "Started B.Sc. in Computer Science at Ajara Mahavidyalaya, Shivaji University",
-        "Mastered Linux Internals, OS, Computer Networks, DBMS, and DSA",
-        "Earned SARTHI Government Diploma in Web Designing & IT",
-      ],
-    },
-    {
-      id: "ship",
-      label: "Industry",
-      year: "2024 – Present",
-      title: "Software & DevOps Intern @ ORELSE",
-      points: [
-        "Automated GitHub Actions CI/CD for orelse.ai & ova.ngo (-45% release cycle)",
-        "Containerized MERN apps with multi-stage Dockerfiles & Compose (100% parity)",
-        "Managed AWS EC2 Linux VMs, Nginx reverse proxies, Certbot SSL, & Bash cron",
-      ],
-    },
-    {
-      id: "compete",
-      label: "Recognition",
-      year: "2025",
-      title: "State-Level Design & Coding Honors",
-      points: [
-        "1st Place (Gold) — State-Level Web Design Championship, Technoparv-2025 (60+ teams)",
-        "1st Place — State-Level Web Design & Technical PPT, Tech-Fusion 2025",
-        "2nd Place — Elite Coders State Competition (C & C++), SGM College",
-      ],
-    },
-    {
-      id: "research",
-      label: "Research",
-      year: "2025 – 2026",
-      title: "Rice Guard AI Published in JSRI",
-      points: [
-        "Built hybrid deep learning ensemble (90% accuracy across 3,798 images)",
-        "Packaged into Docker container serving Django REST API (<200ms latency)",
-        "Published peer-reviewed paper in JSRI Vol. 12(3), March 2026",
-      ],
-    },
-    {
-      id: "devops",
-      label: "Cloud & SRE",
-      year: "2026",
-      title: "DevOps, Kubernetes & AWS IaC",
-      points: [
-        "Completed DevOps Zero to Hero Bootcamp (Train With Shubham / Josh Batch)",
-        "Built End-to-End GitOps CI/CD Pipeline on Kubernetes + AWS ECR + Trivy",
-        "Provisioned 3-Tier AWS VPC Stack with Terraform & Ansible",
-      ],
-    },
-  ],
-  education: [
-    { qual: "B.Sc. in Computer Science", board: "Ajara Mahavidyalaya, Shivaji University", year: "2023 – May 2026", score: "OS · Networks · Linux · DBMS · DSA" },
-    { qual: "H.S.C. (Science - PCM)", board: "Ajara Mahavidyalaya, Maharashtra State Board", year: "2023", score: "62.33%" },
-    { qual: "S.S.C.", board: "Ajara Highschool, Maharashtra State Board", year: "2021", score: "80.20%" },
-  ],
-};
-
-export interface FaqItem {
-  id: string;
-  q: string;
-  qHi: string;
-  a: string;
-  aHi: string;
-}
 
 export const FAQS: FaqItem[] = [
   {
-    id: "faq-1",
-    q: "What DevOps & Cloud roles are you targeting?",
-    qHi: "आप किस DevOps और Cloud भूमिकाओं के लिए उपलब्ध हैं?",
-    a: "I am open to full-time DevOps Engineer, Cloud Engineer, Site Reliability Engineer (SRE), Platform Engineer, and Full-Stack + DevOps (MERN / Python) roles across Bengaluru, Pune, Mumbai, Hyderabad, or Remote.",
-    aHi: "मैं बेंगलुरु, पुणे, मुंबई, हैदराबाद या रिमोट में DevOps Engineer, Cloud Engineer, SRE, और Full-Stack + DevOps भूमिकाओं के लिए उपलब्ध हूँ।",
+    id: "roles",
+    q: "What roles is Sujal targeting?",
+    qJa: "どのような職種を希望していますか？",
+    a: "DevOps Engineer, Cloud Engineer, Platform Engineer, Site Reliability Engineer (SRE), Associate Cloud Consultant, and Full-Stack & DevOps / MERN Stack Developer roles.",
+    aJa: "DevOpsエンジニア、クラウドエンジニア、プラットフォームエンジニア、SRE、フルスタック（MERN/Python）開発者を志望しています。",
   },
   {
-    id: "faq-2",
-    q: "How does your MERN Stack experience help in DevOps?",
-    qHi: "आपका MERN Stack अनुभव DevOps में कैसे मदद करता है?",
-    a: "Building production apps at ORELSE (orelse.ai, ova.ngo, cornerreach.com) means I understand application bottlenecks firsthand—allowing me to write cleaner multi-stage Dockerfiles, faster CI/CD pipelines, and meaningful Prometheus alerts.",
-    aHi: "ORELSE में प्रोडक्शन ऐप्स बनाने से मुझे एप्लिकेशन आर्किटेक्चर की गहरी समझ है, जिससे मैं बेहतर Dockerfiles, तेज़ CI/CD पाइपलाइन और सटीक अलर्ट्स बना पाता हूँ।",
+    id: "experience",
+    q: "What production experience do you have?",
+    qJa: "これまでの実務経験について教えてください。",
+    a: "Software Developer & DevOps Intern at ORELSE Private Limited (2024 – Present), where I built GitHub Actions CI/CD pipelines for orelse.ai and ova.ngo (cutting release cycles by 45%), containerized MERN services with Docker Compose, and managed AWS EC2 + Nginx + Certbot.",
+    aJa: "ORELSE Private Limited（2024年〜現在）にてソフトウェア開発・DevOpsインターンとして勤務。orelse.aiやova.ngoのCI/CD構築によりリリース時間を45%短縮し、Docker ComposeやAWS EC2運用を担当しました。",
   },
   {
-    id: "faq-3",
-    q: "What measurable impact did you deliver at ORELSE?",
-    qHi: "ORELSE में आपने क्या प्रमुख परिणाम हासिल किए?",
-    a: "I engineered GitHub Actions CI/CD workflows that cut release cycle duration by 45%, containerized MERN services with 100% dev-to-prod parity, and managed AWS EC2 Linux servers with Nginx + Certbot SSL.",
-    aHi: "मैंने GitHub Actions CI/CD से रिलीज़ साइकिल 45% तेज़ किया, Docker से 100% एनवायरनमेंट पैरिटी हासिल की, और AWS EC2 + Nginx/SSL मैनेज किया।",
+    id: "education",
+    q: "What is your educational background?",
+    qJa: "学歴について教えてください。",
+    a: "Bachelor of Science (B.Sc) in Computer Science at Ajara Mahavidyalaya, Shivaji University (2023 – May 2026, Kolhapur, MH), with coursework in Operating Systems, Computer Networks, Linux Internals, DBMS, and Algorithms.",
+    aJa: "シヴァージー大学 Ajara Mahavidyalaya コンピュータサイエンス理学士（2023年〜2026年5月卒業予定）。OS、ネットワーク、Linux内部構造、DBMS、アルゴリズムを専攻。",
   },
   {
-    id: "faq-4",
-    q: "Can you explain your published Rice Guard AI work?",
-    qHi: "आपके प्रकाशित Rice Guard AI शोध के बारे में बताएं?",
-    a: "Published in JSRI Vol. 12(3) (March 2026), Rice Guard AI fuses MobileNetV2, DenseNet121, and ResNet50V2 to achieve 90% accuracy across 3,798 images, deployed as a <200ms containerized Django REST microservice on AWS.",
-    aHi: "JSRI Vol. 12(3) में प्रकाशित यह शोध 90% सटीकता वाला डीप लर्निंग मॉडल है, जिसे AWS पर <200ms लेटेंसी वाले Docker + Django REST API के रूप में डिप्लॉय किया गया।",
+    id: "locations",
+    q: "Which locations are you open to?",
+    qJa: "勤務希望地はどこですか？",
+    a: "Open to opportunities in Bengaluru, Pune, Mumbai, Hyderabad, and Remote (India / Global).",
+    aJa: "ベンガルール、プネー、ムンバイ、ハイデラバード、およびリモート（インド国内外）での勤務に対応可能です。",
+  },
+  {
+    id: "research",
+    q: "Tell me about your published research.",
+    qJa: "出版された研究論文について教えてください。",
+    a: "I authored and published a peer-reviewed paper in the Journal of Science Research International (JSRI, Vol. 12(3), March 2026) on Rice Guard AI - a deep learning ensemble (90% accuracy across 3,798 images) served via a containerized Django REST API with <200ms latency.",
+    aJa: "2026年3月にJSRI Vol. 12(3)に査読付き論文を掲載。3,798枚の稲葉画像で90%の精度を達成したディープラーニングモデルをDocker + Django REST APIで200ms未満の遅延で配信しました。",
+  },
+  {
+    id: "contact-how",
+    q: "How can recruiters or teams reach you?",
+    qJa: "採用担当者やチームはどのように連絡できますか？",
+    a: "You can reach me directly at bolkesujal@gmail.com, +91 7410109645, via LinkedIn (linkedin.com/in/sujalbolke), or through the Contact page on this site.",
+    aJa: "bolkesujal@gmail.com、+91 7410109645、LinkedIn（linkedin.com/in/sujalbolke）、または本サイトのContactページから直接ご連絡いただけます。",
+  },
+];
+
+export const BLOG_POSTS: BlogPost[] = [
+  {
+    id: "gitops-trivy-eks",
+    title: "Building a Zero-Touch GitOps CI/CD Pipeline with Trivy & Kubernetes HPA",
+    category: "DevOps & CI/CD",
+    date: "March 2026",
+    readTime: "6 min read",
+    excerpt:
+      "How to take a microservice from git push to a <75MB distroless container on AWS ECR and Kubernetes with automated Trivy security scanning and zero-downtime HPA scaling.",
+    tags: ["Docker", "Kubernetes", "GitHub Actions", "Trivy", "AWS ECR"],
+    body: [
+      "Shipping microservices reliably requires eliminating manual steps between a commit and production. In my End-to-End GitOps CI/CD project, every push triggers a GitHub Actions workflow that runs automated tests, builds a multi-stage Docker image, and scans it with Trivy before anything reaches AWS ECR.",
+      "Using multi-stage builds and distroless base images shrank the final runtime container below 75MB, reducing both attack surface and pod pull times on Kubernetes.",
+      "Inside the cluster, Deployments use Rolling Update strategies paired with Readiness/Liveness probes, NGINX Ingress routing, and Horizontal Pod Autoscaling (HPA) so traffic spikes never cause downtime.",
+    ],
+  },
+  {
+    id: "terraform-3tier-vpc",
+    title: "Provisioning a Production 3-Tier AWS VPC with Terraform & Ansible",
+    category: "Cloud & IaC",
+    date: "February 2026",
+    readTime: "7 min read",
+    excerpt:
+      "Designing reusable Terraform HCL modules across 2 Availability Zones with S3 + DynamoDB remote state locking and automated Ansible EC2 hardening.",
+    tags: ["Terraform", "AWS VPC", "Ansible", "S3", "DynamoDB"],
+    body: [
+      "Clicking through the AWS Console does not scale or survive team collaboration. By structuring network, compute, and state backend into reusable Terraform HCL modules, an entire 3-tier VPC across 2 Availability Zones - Public/Private Subnets, NAT Gateways, Internet Gateways, and Route Tables - can be stood up consistently.",
+      "To prevent concurrent state corruption, remote state lives in an encrypted AWS S3 bucket backed by a DynamoDB lock table.",
+      "Once Terraform outputs the EC2 inventory, Ansible playbooks take over automatically to install Docker runtimes, configure firewall policies, and harden SSH access.",
+    ],
+  },
+  {
+    id: "rice-guard-ai-serving",
+    title: "Serving Ensemble Vision Models at <200ms with Django & Docker (JSRI 2026)",
+    category: "AI & Cloud Serving",
+    date: "March 2026",
+    readTime: "8 min read",
+    excerpt:
+      "Lessons from packaging a MobileNetV2 + DenseNet121 + ResNet50V2 crop disease ensemble (90% accuracy) into a production Dockerized Django REST API.",
+    tags: ["Python", "Django", "Docker", "Deep Learning", "JSRI"],
+    body: [
+      "Training an accurate deep learning model is only half the engineering problem; making it usable in the field requires low-latency serving. For Rice Guard AI, we fused MobileNetV2, DenseNet121, and ResNet50V2 with dual-pooling feature extraction, reaching 90% accuracy across 3,798 field images.",
+      "To serve predictions reliably, we packaged the inference engine inside an optimized Docker container behind a high-throughput Django REST API, keeping inference latency under 200ms.",
+      "The architecture and real-world agricultural evaluation were published in the Journal of Science Research International (JSRI), Vol. 12(3), March 2026.",
+    ],
+  },
+  {
+    id: "orelse-release-velocity",
+    title: "Cutting Release Cycles by 45% with GitHub Actions & Docker Compose",
+    category: "Full-Stack & DevOps",
+    date: "January 2026",
+    readTime: "5 min read",
+    excerpt:
+      "Bridging local MERN development and AWS EC2 production at ORELSE Private Limited using multi-stage Dockerfiles, Nginx, and Certbot SSL automation.",
+    tags: ["MERN", "GitHub Actions", "Docker Compose", "Nginx", "AWS EC2"],
+    body: [
+      "At ORELSE Private Limited, shipping updates across orelse.ai and ova.ngo initially required manual server steps and risked environment drift between developer laptops and production EC2 instances.",
+      "By containerizing the multi-service MERN stack with multi-stage Dockerfiles and Docker Compose, we achieved 100% environment parity. Wiring GitHub Actions to run tests, package images, and deploy behind Nginx + Certbot SSL cut release cycle duration by 45%.",
+      "Automated Bash cron jobs handle log rotation and database backups so production stays resilient around the clock.",
+    ],
+  },
+];
+
+export const SCRIPTABLE_WIDGETS = [
+  {
+    id: "tf-remote-backend",
+    name: "Terraform S3 + DynamoDB Backend",
+    desc: "Production remote state configuration with encryption and concurrent state locking.",
+    code: `terraform {
+  backend "s3" {
+    bucket         = "sujal-tf-state-prod"
+    key            = "vpc-3tier/terraform.tfstate"
+    region         = "ap-south-1"
+    dynamodb_table = "terraform-state-locks"
+    encrypt        = true
+  }
+}`,
+  },
+  {
+    id: "gh-actions-trivy",
+    name: "GitHub Actions Trivy + ECR Step",
+    desc: "Automated container vulnerability scan before pushing multi-stage Docker images to AWS ECR.",
+    code: `- name: Build & Scan Docker Image
+  run: |
+    docker build -t $ECR_REGISTRY/$IMAGE_NAME:$GITHUB_SHA .
+    trivy image --exit-code 1 --severity HIGH,CRITICAL \\
+      $ECR_REGISTRY/$IMAGE_NAME:$GITHUB_SHA
+- name: Push to AWS ECR
+  run: docker push $ECR_REGISTRY/$IMAGE_NAME:$GITHUB_SHA`,
+  },
+];
+
+export const GITHUB_REPOS = [
+  {
+    name: "gitops-k8s-cicd-pipeline",
+    lang: "YAML / Dockerfile",
+    stars: "DevOps",
+    desc: "Zero-touch GitHub Actions pipeline with Trivy scanning, <75MB multi-stage Docker images, AWS ECR, and Kubernetes HPA.",
+    url: "https://github.com/Sujal06-B",
+  },
+  {
+    name: "aws-3tier-vpc-terraform-ansible",
+    lang: "HCL / Ansible",
+    stars: "IaC",
+    desc: "Modular Terraform 3-tier AWS VPC across 2 AZs with S3/DynamoDB remote locking and Ansible EC2 hardening.",
+    url: "https://github.com/Sujal06-B",
+  },
+  {
+    name: "rice-guard-ai-django-docker",
+    lang: "Python / Django",
+    stars: "JSRI 2026",
+    desc: "Containerized deep learning ensemble vision model (90% accuracy) served via Django REST API at <200ms latency.",
+    url: "https://github.com/Sujal06-B",
+  },
+  {
+    name: "orelse-mern-docker-cicd",
+    lang: "TypeScript / MERN",
+    stars: "Production",
+    desc: "Multi-service MERN architecture with Docker Compose parity, Nginx reverse proxy, and automated GitHub Actions CI/CD.",
+    url: "https://github.com/Sujal06-B",
   },
 ];
 
 export const UI_COPY = {
   en: {
     nav: {
-      home: "Home",
-      skills: "Skills",
-      projects: "Projects",
-      certifications: "Certifications",
-      openSource: "Open-source",
-      experience: "Experience",
+      myWork: "Projects",
+      myHobbies: "Achievements",
       contact: "Contact",
-      downloadResume: "Download Resume",
+      about: "About",
+      blog: "Notes",
     },
     hero: {
-      greetingPrefix: "Hi, I'm",
-      name: "Sujal Bolke",
-      tooltipHindi: "सुजल (Sujal)",
-      tooltipTextStart: "MERN Stack Developer → ",
-      tooltipSky: "DevOps & Cloud Engineer",
-      tooltipTextEnd: " at ORELSE Pvt. Ltd.",
-      titleLine1: "devops",
-      titleLine2: "& cloud engineer",
-      subtitle:
-        "Sujal Bolke: MERN Stack Developer transitioning into DevOps & SRE — automating CI/CD, Docker, Kubernetes & AWS.",
-      seeWork: "View Projects",
-      downloadResume: "Download Resume",
-      basedIn: "Based in",
-      location: "Kolhapur, India",
-      workingGlobally: "Open to Remote · India / Global",
+      greetingPrefix: "Hey, I'm",
+      name: "Sujal",
+      tooltipHindi: "सुजल (Sujal N. Bolke)",
+      tooltipTextStart: "DevOps & Cloud Engineer · ",
+      tooltipSky: "MERN & Python",
+      tooltipTextEnd: " developer.",
+      roleTop: "devops & cloud",
+      roleScript: "full-stack engineer",
+      subhead:
+        "Sujal N. Bolke: DevOps & Cloud Engineer and Full-Stack Developer (MERN / Python) building automated CI/CD pipelines, AWS Terraform infrastructure, and scalable web platforms.",
+      ctaWork: "See my projects",
+      ctaReview: "Get in touch",
+      ctaResume: "Download Resume",
+      basedIn: "BASED IN",
+      location: "KOLHAPUR, MH, INDIA",
+      workingGlobally: "OPEN TO BENGALURU · PUNE · MUMBAI · HYDERABAD · REMOTE",
     },
     sections: {
-      featuredProjects: "Selected DevOps & Cloud Projects",
+      websitesBuilt: "Featured Projects & Platforms",
       gridMode: "Grid",
-      deckMode: "Deck",
-      seeAllProjects: "View all projects",
-      servicesTitle: "How I bridge code & cloud",
-      aboutHeading: "MERN Developer evolving into DevOps & SRE.",
-      aboutBody:
-        "Currently engineering platforms at ORELSE Private Limited (orelse.ai, ova.ngo, cornerreach.com). I turn application code into automated, observable, zero-downtime cloud deployments.",
-      readExperience: "Full experience",
+      deckMode: "3D Scroll Deck",
+      seeAllWork: "See all projects",
+      apps: "Core Tech Stack",
+      whatClientsSay: "Experience & Recognition",
+      whatIDo: "Engineering Capabilities",
+      whatIDoSub: "Bridging full-stack application development with automated cloud operations.",
+      hireMe: "Discuss a role or project",
+      howItWorks: "Engineering Workflow",
+      aboutMe: "About me",
+      aboutLeadStart:
+        "Hi, I'm Sujal N. Bolke, a DevOps & Cloud Engineer and Full-Stack Developer at ORELSE Private Limited, building ",
+      aboutLeadHighlight: "automated cloud pipelines",
+      aboutLeadEnd: " and scalable MERN & Python/Django systems.",
+      workWithMe: "Connect with me",
+      myHobbies: "Honors, Research & Certifications",
       faqTitle: "Frequently asked questions",
-      ctaLine1: "Let's ship something",
-      ctaLine2: "reliable.",
+      ctaLine1: "Let's engineer",
+      ctaLine2: "something reliable.",
       startProject: "Get in touch",
     },
+    footer: {
+      restaurantApp: "GitHub",
+      privacy: "Privacy",
+      copyright: "© 2026 Sujal N. Bolke. All rights reserved.",
+      updated: "Updated 2026 · Kolhapur, MH, India",
+    },
   },
-  hi: {
+  ja: {
     nav: {
-      home: "होम",
-      skills: "स्किल्स",
-      projects: "प्रोजेक्ट्स",
-      certifications: "सर्टिफिकेशन",
-      openSource: "ओपन-सोर्स",
-      experience: "अनुभव",
-      contact: "संपर्क",
-      downloadResume: "रिज्यूमे डाउनलोड",
+      myWork: "プロジェクト",
+      myHobbies: "実績・資格",
+      contact: "お問い合わせ",
+      about: "私について",
+      blog: "技術ノート",
     },
     hero: {
-      greetingPrefix: "नमस्ते, मैं हूँ",
-      name: "सुजल बोल्के",
-      tooltipHindi: "Sujal N. Bolke",
-      tooltipTextStart: "ORELSE में ",
-      tooltipSky: "MERN डेवलपर → DevOps & Cloud इंजीनियर",
-      tooltipTextEnd: "।",
-      titleLine1: "devops",
-      titleLine2: "& cloud engineer",
-      subtitle:
-        "सुजल बोल्के: MERN Stack डेवलपर से DevOps & SRE — स्वचालित CI/CD, Docker, Kubernetes और AWS इन्फ्रास्ट्रक्चर।",
-      seeWork: "प्रोजेक्ट्स देखें",
-      downloadResume: "रिज्यूमे डाउनलोड",
-      basedIn: "निवासी",
-      location: "कोल्हापुर, भारत",
-      workingGlobally: "रिमोट और ऑनसाइट के लिए उपलब्ध",
+      greetingPrefix: "こんにちは、",
+      name: "Sujalです",
+      tooltipHindi: "सुजल (Sujal N. Bolke)",
+      tooltipTextStart: "DevOps＆クラウドエンジニア・",
+      tooltipSky: "MERN / Python",
+      tooltipTextEnd: " 開発者。",
+      roleTop: "devops & cloud",
+      roleScript: "full-stack engineer",
+      subhead:
+        "Sujal N. Bolke：CI/CDパイプライン自動化、AWS Terraform基盤構築、MERN/Pythonフルスタック開発を手がけるDevOps＆クラウドエンジニア。",
+      ctaWork: "プロジェクトを見る",
+      ctaReview: "お問い合わせ",
+      ctaResume: "履歴書をダウンロード",
+      basedIn: "拠点",
+      location: "インド・マハラシュトラ州コラプール",
+      workingGlobally: "ベンガルール・プネー・ムンバイ・リモート対応可能",
     },
     sections: {
-      featuredProjects: "प्रमुख DevOps और क्लाउड प्रोजेक्ट्स",
-      gridMode: "ग्रिड",
-      deckMode: "डेक",
-      seeAllProjects: "सभी प्रोजेक्ट्स देखें",
-      servicesTitle: "कोड से क्लाउड तक का सफ़र",
-      aboutHeading: "MERN डेवलपर से DevOps & SRE इंजीनियर।",
-      aboutBody:
-        "वर्तमान में ORELSE Private Limited (orelse.ai, ova.ngo, cornerreach.com) में कार्यरत। मैं एप्लिकेशन कोड को स्वचालित, ज़ीरो-डाउनटाइम क्लाउड डिप्लॉयमेंट में बदलता हूँ।",
-      readExperience: "पूरा अनुभव देखें",
-      faqTitle: "अक्सर पूछे जाने वाले प्रश्न",
-      ctaLine1: "आइए मिलकर बनाएं",
-      ctaLine2: "भरोसेमंद सिस्टम।",
-      startProject: "संपर्क करें",
+      websitesBuilt: "主なプロジェクト・本番実績",
+      gridMode: "グリッド表示",
+      deckMode: "3Dスクロールデッキ",
+      seeAllWork: "すべての実績を見る",
+      apps: "コア技術スタック",
+      whatClientsSay: "実務実績・受賞・論文",
+      whatIDo: "専門領域",
+      whatIDoSub: "アプリケーション開発と自動化されたクラウド運用をシームレスに橋渡しします。",
+      hireMe: "採用・プロジェクトのご相談",
+      howItWorks: "エンジニアリングフロー",
+      aboutMe: "私について",
+      aboutLeadStart:
+        "こんにちは、ORELSE Private Limitedで開発と運用を担当するSujal N. Bolkeです。",
+      aboutLeadHighlight: "自動化されたクラウド基盤",
+      aboutLeadEnd: "とスケーラブルなMERN・Python/Djangoシステムを構築しています。",
+      workWithMe: "連絡する",
+      myHobbies: "受賞・研究・認定資格",
+      faqTitle: "よくある質問",
+      ctaLine1: "信頼性の高いシステムを、",
+      ctaLine2: "一緒に構築しましょう。",
+      startProject: "お問い合わせ",
+    },
+    footer: {
+      restaurantApp: "GitHub",
+      privacy: "プライバシー",
+      copyright: "© 2026 Sujal N. Bolke. All rights reserved.",
+      updated: "2026年更新 · インド・コラプール",
     },
   },
 } as const;

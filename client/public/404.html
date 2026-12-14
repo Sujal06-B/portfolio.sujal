@@ -1,29 +1,24 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Redirecting…</title>
+    <meta charset="utf-8" />
+    <title>Sujal N. Bolke — Portfolio</title>
     <script>
-      ;(function () {
-        var base = '/portfolio.sujal'
-        var path = location.pathname
-        var search = location.search || ''
-        var hash = location.hash || ''
-        if (path.indexOf(base) === 0) {
-          var rest = path.slice(base.length) || '/'
-          sessionStorage.setItem('spa-redirect', rest + search + hash)
-          location.replace(base + '/' + (hash || ''))
-        } else {
-          location.replace(base + '/')
-        }
-      })()
+      (function () {
+        var l = window.location;
+        var base = '/portfolio.sujal';
+        var path = l.pathname.indexOf(base) === 0 ? l.pathname.slice(base.length) : l.pathname;
+        try {
+          sessionStorage.setItem('spa_redirect', (path || '/') + l.search + l.hash);
+        } catch (e) {}
+        l.replace(l.protocol + '//' + l.host + base + '/');
+      })();
     </script>
     <meta http-equiv="refresh" content="0;url=/portfolio.sujal/" />
   </head>
   <body>
-    <p>
+    <noscript>
       <a href="/portfolio.sujal/">Continue to portfolio</a>
-    </p>
+    </noscript>
   </body>
 </html>

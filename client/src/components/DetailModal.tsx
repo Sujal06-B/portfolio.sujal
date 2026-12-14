@@ -1,18 +1,19 @@
 import { useEffect } from "react";
-import { ArrowUpRight, CheckCircle2, X } from "lucide-react";
-import { FaGithub } from "react-icons/fa";
+import { ArrowUpRight, BookOpen, CheckCircle2, ServerCog, Terminal, Trophy, X } from "lucide-react";
 import type {
-  CertScan,
-  OrbitTool,
+  AppItem,
+  BlogPost,
+  HobbyItem,
   PortfolioProject,
   ServiceItem,
-} from "@/data/site-data";
+} from "@/src/data/site-data";
 
 export type ActiveModal =
   | { kind: "project"; item: PortfolioProject }
-  | { kind: "tool"; item: OrbitTool }
+  | { kind: "app"; item: AppItem }
   | { kind: "service"; item: ServiceItem }
-  | { kind: "cert"; item: CertScan }
+  | { kind: "hobby"; item: HobbyItem }
+  | { kind: "post"; item: BlogPost }
   | null;
 
 interface DetailModalProps {
@@ -63,121 +64,126 @@ export function DetailModal({
 
         {modal.kind === "project" && (
           <div>
-            <p className="text-[12px] font-semibold tracking-[0.08em] text-[#2573E2] uppercase dark:text-[#60A5FA]">
-              {modal.item.scope}
-            </p>
-            <h2 className="mt-1.5 pr-10 text-[26px] font-bold tracking-tight">
-              {modal.item.name}
-            </h2>
-            <p className="mt-1 text-[15px] text-[#525252] dark:text-slate-400">
-              {modal.item.subtitle}
-            </p>
-
-            <div className="mt-5 overflow-hidden rounded-2xl border border-black/8 dark:border-white/10">
-              <img
-                src={modal.item.image}
-                alt={modal.item.name}
-                className="aspect-[16/9] w-full object-cover object-top"
+            <div className="relative overflow-hidden rounded-[18px] border border-black/8 bg-gradient-to-br from-white via-[#F8FAFC] to-[#EEF5FF] p-6 dark:border-white/10 dark:from-[#161D2B] dark:via-[#141A26] dark:to-[#182640]">
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 opacity-45 dark:opacity-30"
+                style={{
+                  backgroundImage:
+                    "radial-gradient(circle at 88% 18%, rgba(52, 123, 229, 0.18), transparent 48%), linear-gradient(to right, rgba(52, 123, 229, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(52, 123, 229, 0.06) 1px, transparent 1px)",
+                  backgroundSize: "100% 100%, 28px 28px, 28px 28px",
+                }}
               />
-            </div>
-
-            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="rounded-2xl bg-[#F4F6FA] p-4 dark:bg-[#1B2230]">
-                <h3 className="text-[12px] font-bold tracking-wider text-[#2573E2] uppercase dark:text-[#60A5FA]">
-                  Problem Solved
-                </h3>
-                <p className="mt-1.5 text-[14px] leading-relaxed text-[#374151] dark:text-slate-300">
-                  {modal.item.problem}
-                </p>
-              </div>
-              <div className="rounded-2xl bg-[#F4F6FA] p-4 dark:bg-[#1B2230]">
-                <h3 className="text-[12px] font-bold tracking-wider text-[#2573E2] uppercase dark:text-[#60A5FA]">
-                  Architecture
-                </h3>
-                <p className="mt-1.5 text-[14px] leading-relaxed text-[#374151] dark:text-slate-300">
-                  {modal.item.solution}
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-5">
-              <h3 className="text-[13px] font-bold uppercase tracking-wider text-[#525252] dark:text-slate-400">
-                Measured Outcomes
-              </h3>
-              <ul className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                {modal.item.outcomes.map((o) => (
-                  <li key={o} className="flex items-start gap-2 text-[14px]">
-                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#22C55E]" />
-                    <span>{o}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="mt-5 flex flex-wrap gap-2">
-              {modal.item.tech.map((t) => (
-                <span
-                  key={t}
-                  className="rounded-full border border-black/10 px-3 py-1 text-[12px] font-medium dark:border-white/15"
-                >
-                  {t}
+              <div className="relative z-10 pr-10">
+                <span className="inline-flex items-center rounded-full border border-[#2573E2]/20 bg-[#EEF5FF] px-3 py-1 text-[11.5px] font-semibold tracking-[0.04em] text-[#2573E2] uppercase dark:border-[#60A5FA]/25 dark:bg-[#1A2942] dark:text-[#60A5FA]">
+                  {modal.item.location} · {modal.item.year}
                 </span>
-              ))}
+                <h2 className="mt-3 text-[24px] leading-tight font-bold tracking-tight text-[#111111] sm:text-[27px] dark:text-white">
+                  {modal.item.name}
+                </h2>
+                <p className="mt-1 text-[14px] font-medium text-[#2573E2] dark:text-[#60A5FA]">
+                  {modal.item.scope}
+                </p>
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {modal.item.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-lg bg-black/[0.05] px-2.5 py-0.5 text-[11.5px] font-medium text-[#374151] dark:bg-white/[0.08] dark:text-slate-200"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
 
-            <div className="mt-7 flex flex-wrap gap-3">
-              <a
-                href={modal.item.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#111111] px-5 py-2.5 text-[14px] font-semibold text-white hover:bg-[#2573E2] dark:bg-white dark:text-[#111111]"
-              >
-                <FaGithub className="size-4" />
-                <span>GitHub Repo</span>
-              </a>
-              {modal.item.liveUrl && (
-                <a
-                  href={modal.item.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-black/15 px-5 py-2.5 text-[14px] font-semibold dark:border-white/20"
-                >
-                  <span>Live Demo</span>
-                  <ArrowUpRight className="size-4" />
-                </a>
-              )}
-            </div>
-          </div>
-        )}
+            <p className="mt-5 text-[15px] leading-relaxed text-[#374151] dark:text-slate-300">
+              {modal.item.summary}
+            </p>
 
-        {modal.kind === "tool" && (
-          <div>
-            <p className="text-[12px] font-semibold tracking-[0.08em] text-[#2573E2] uppercase dark:text-[#60A5FA]">
-              {modal.item.category}
-            </p>
-            <h2 className="mt-1.5 text-[28px] font-bold tracking-tight">{modal.item.name}</h2>
-            <p className="mt-3 text-[15.5px] leading-relaxed text-[#374151] dark:text-slate-300">
-              {modal.item.longDesc}
-            </p>
-            <ul className="mt-5 space-y-2">
+            <div className="mt-5 rounded-2xl bg-[#EEF5FF] p-4 dark:bg-[#162338]">
+              <div className="text-[12px] font-semibold tracking-wider text-[#2573E2] uppercase dark:text-[#60A5FA]">
+                Result
+              </div>
+              <p className="mt-1 text-[14.5px] font-medium text-[#0F172A] dark:text-white">
+                {modal.item.outcome}
+              </p>
+            </div>
+
+            <ul className="mt-5 space-y-2.5">
               {modal.item.highlights.map((h) => (
-                <li key={h} className="flex items-center gap-2.5 text-[14.5px] font-medium">
-                  <CheckCircle2 className="size-4 text-[#2573E2] dark:text-[#60A5FA]" />
+                <li key={h} className="flex items-start gap-2.5 text-[14.5px] text-[#374151] dark:text-slate-300">
+                  <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#2573E2] dark:text-[#60A5FA]" />
                   <span>{h}</span>
                 </li>
               ))}
             </ul>
-            <div className="mt-7">
+
+            <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-black/8 pt-5 dark:border-white/10">
+              <a
+                href={modal.item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#111111] px-5 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#2573E2] dark:bg-white dark:text-[#111111] dark:hover:bg-[#60A5FA]"
+              >
+                <span>Visit live site</span>
+                <ArrowUpRight className="size-4" />
+              </a>
               <button
                 type="button"
                 onClick={() => {
-                  const name = modal.item.name;
                   onClose();
-                  onContactWithMessage(`Hi Sujal,\nI'd like to discuss a DevOps / Cloud role involving ${name}.`);
+                  onContactWithMessage(
+                    `Hi Sujal,\nI saw ${modal.item.name} in your portfolio and would like to discuss it.\nDetails: `
+                  );
                 }}
-                className="cursor-pointer rounded-full bg-[#111111] px-6 py-2.5 text-[14px] font-semibold text-white hover:bg-[#2573E2] dark:bg-white dark:text-[#111111]"
+                className="cursor-pointer rounded-xl border border-black/15 px-4 py-2.5 text-[14px] font-medium transition-colors hover:bg-black/5 dark:border-white/15 dark:hover:bg-white/10"
               >
-                Discuss {modal.item.name} experience
+                Discuss this project
+              </button>
+            </div>
+          </div>
+        )}
+
+        {modal.kind === "app" && (
+          <div>
+            <div className="flex items-center gap-4 pr-10">
+              <img
+                src={modal.item.icon}
+                alt={modal.item.name}
+                className="size-16 rounded-[16px] object-cover shadow-md"
+              />
+              <div>
+                <h2 className="text-[24px] font-bold tracking-tight">{modal.item.name}</h2>
+                <p className="text-[13.5px] font-medium text-[#64748B] dark:text-slate-400">
+                  {modal.item.platform} · {modal.item.status}
+                </p>
+              </div>
+            </div>
+            <p className="mt-5 text-[15.5px] leading-relaxed text-[#374151] dark:text-slate-300">
+              {modal.item.longDesc}
+            </p>
+            <ul className="mt-5 space-y-2.5">
+              {modal.item.features.map((f) => (
+                <li key={f} className="flex items-start gap-2.5 text-[14.5px] text-[#374151] dark:text-slate-300">
+                  <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#2573E2] dark:text-[#60A5FA]" />
+                  <span>{f}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6 flex flex-wrap gap-3 border-t border-black/8 pt-5 dark:border-white/10">
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  onContactWithMessage(
+                    `Hi Sujal,\nI'd like to connect regarding ${modal.item.name}:\n`
+                  );
+                }}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#111111] px-5 py-2.5 text-[14px] font-semibold text-white hover:bg-[#2573E2] dark:bg-white dark:text-[#111111]"
+              >
+                <span>Ask about {modal.item.name}</span>
+                <ArrowUpRight className="size-4" />
               </button>
             </div>
           </div>
@@ -185,43 +191,113 @@ export function DetailModal({
 
         {modal.kind === "service" && (
           <div>
-            <p className="text-[12px] font-semibold tracking-[0.08em] text-[#2573E2] uppercase dark:text-[#60A5FA]">
-              Core Engineering Capability
+            <p className="text-[12px] font-semibold tracking-wider text-[#2573E2] uppercase dark:text-[#60A5FA]">
+              Service
             </p>
-            <h2 className="mt-1.5 text-[28px] font-bold tracking-tight">{modal.item.title}</h2>
-            <p className="mt-2 text-[15.5px] text-[#4B5563] dark:text-slate-300">
-              {modal.item.desc}
+            <h2 className="mt-1 pr-10 text-[26px] font-bold tracking-tight">
+              {modal.item.title}
+            </h2>
+            <p className="mt-3 text-[15.5px] leading-relaxed text-[#374151] dark:text-slate-300">
+              {modal.item.description}
             </p>
-            <ul className="mt-5 space-y-2.5">
-              {modal.item.details.map((d) => (
-                <li key={d} className="flex items-start gap-2.5 text-[14.5px]">
-                  <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#22C55E]" />
-                  <span>{d}</span>
+            <ul className="mt-5 space-y-3">
+              {modal.item.bullets.map((b) => (
+                <li key={b} className="flex items-start gap-2.5 text-[14.5px] text-[#374151] dark:text-slate-300">
+                  <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#2573E2] dark:text-[#60A5FA]" />
+                  <span>{b}</span>
                 </li>
               ))}
             </ul>
+            <div className="mt-6 border-t border-black/8 pt-5 dark:border-white/10">
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  onContactWithMessage(modal.item.ctaMessage);
+                }}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#111111] px-5 py-2.5 text-[14px] font-semibold text-white hover:bg-[#2573E2] dark:bg-white dark:text-[#111111]"
+              >
+                <span>Connect on this</span>
+                <ArrowUpRight className="size-4" />
+              </button>
+            </div>
           </div>
         )}
 
-        {modal.kind === "cert" && (
-          <div>
-            <p className="text-[12px] font-semibold tracking-[0.08em] text-[#2573E2] uppercase dark:text-[#60A5FA]">
-              {modal.item.org} · {modal.item.score}
-            </p>
-            <h2 className="mt-1.5 pr-10 text-[24px] font-bold tracking-tight">
+        {modal.kind === "hobby" && (() => {
+          const HobbyIcon =
+            modal.item.id === "web-design-champ"
+              ? Trophy
+              : modal.item.id === "ai-research"
+                ? BookOpen
+                : modal.item.id === "devops-bootcamp"
+                  ? ServerCog
+                  : Terminal;
+
+          return (
+            <div>
+              <div className="relative overflow-hidden rounded-[18px] border border-black/8 bg-gradient-to-br from-white via-[#F8FAFC] to-[#EEF5FF] p-6 dark:border-white/10 dark:from-[#161D2B] dark:via-[#141A26] dark:to-[#182640]">
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 opacity-45 dark:opacity-30"
+                  style={{
+                    backgroundImage:
+                      "radial-gradient(circle at 88% 18%, rgba(52, 123, 229, 0.18), transparent 48%), linear-gradient(to right, rgba(52, 123, 229, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(52, 123, 229, 0.06) 1px, transparent 1px)",
+                    backgroundSize: "100% 100%, 28px 28px, 28px 28px",
+                  }}
+                />
+                <div className="relative z-10 pr-10">
+                  <span className="grid size-11 place-items-center rounded-2xl border border-[#2573E2]/20 bg-[#EEF5FF] text-[#2573E2] dark:border-[#60A5FA]/25 dark:bg-[#1A2942] dark:text-[#60A5FA]">
+                    <HobbyIcon className="size-5" />
+                  </span>
+                  <h2 className="mt-4 text-[24px] font-bold tracking-tight text-[#111111] dark:text-white">
+                    {modal.item.title}
+                  </h2>
+                  <p className="mt-1 text-[13.5px] font-medium text-[#2573E2] dark:text-[#60A5FA]">
+                    {modal.item.subtitle}
+                  </p>
+                </div>
+              </div>
+              <p className="mt-5 text-[15px] leading-relaxed text-[#374151] dark:text-slate-300">
+                {modal.item.story}
+              </p>
+            <ul className="mt-4 space-y-2">
+              {modal.item.highlights.map((h) => (
+                <li key={h} className="flex items-start gap-2.5 text-[14px] text-[#374151] dark:text-slate-300">
+                  <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#2573E2] dark:text-[#60A5FA]" />
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6 border-t border-black/8 pt-5 dark:border-white/10">
+              <a
+                href={modal.item.externalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#111111] px-5 py-2.5 text-[14px] font-semibold text-white hover:bg-[#2573E2] dark:bg-white dark:text-[#111111]"
+              >
+                <span>{modal.item.externalLabel}</span>
+                <ArrowUpRight className="size-4" />
+              </a>
+            </div>
+            </div>
+          );
+        })()}
+
+        {modal.kind === "post" && (
+          <article>
+            <div className="text-[13px] font-medium text-[#2573E2] dark:text-[#60A5FA]">
+              {modal.item.category} · {modal.item.date} · {modal.item.readTime}
+            </div>
+            <h2 className="mt-2 pr-10 text-[25px] leading-snug font-bold tracking-tight">
               {modal.item.title}
             </h2>
-            <p className="mt-1 text-[14px] text-[#525252] dark:text-slate-400">
-              {modal.item.detail}
-            </p>
-            <div className="mt-5 overflow-hidden rounded-2xl border border-black/10 dark:border-white/10">
-              <img
-                src={modal.item.image}
-                alt={modal.item.title}
-                className="max-h-[60vh] w-full object-contain bg-black/5 dark:bg-black/30"
-              />
+            <div className="mt-5 space-y-4 text-[15.5px] leading-[1.7] text-[#374151] dark:text-slate-300">
+              {modal.item.body.map((p, idx) => (
+                <p key={idx}>{p}</p>
+              ))}
             </div>
-          </div>
+          </article>
         )}
       </div>
     </div>

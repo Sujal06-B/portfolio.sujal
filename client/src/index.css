@@ -1,12 +1,10 @@
 @import "tailwindcss";
-@source not "../reference";
-@source not "../DevOps Engineer Portfolio Website (Community)";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "Inter", "Noto Sans Devanagari", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-display: "Outfit", "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-sans: "Helvetica Neue", "Inter", "Noto Sans JP", Helvetica, Arial, sans-serif;
+  --font-display: "Helvetica Neue", "Outfit", "Inter", Helvetica, Arial, sans-serif;
   --font-script: "Caveat", cursive;
   --font-serif: "EB Garamond", Georgia, serif;
 }
@@ -30,12 +28,36 @@
     margin: 0;
     min-height: 100vh;
     overflow-x: clip;
-    transition: background-color 0.3s ease, color 0.3s ease;
   }
 }
 
-/* Sky hero gradient matching reference architecture */
+/* View Transitions API: circular reveal from clicked theme button */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Fallback smooth transition for browsers without View Transitions API */
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition-property: background-color, color, border-color, text-decoration-color, fill, stroke, box-shadow, opacity !important;
+  transition-duration: 900ms !important;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* Sky hero gradient */
 .hero-sky-bg {
+  position: relative;
   background: linear-gradient(
     180deg,
     #2573e2 0%,
@@ -58,29 +80,119 @@
   );
 }
 
-/* Glassmorphism floating pill navbar */
+/* Liquid Glass floating pill navbar - crystal-clear transparent */
 .glass-pill-nav {
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.72) 0%,
-    rgba(255, 255, 255, 0.52) 100%
-  );
-  backdrop-filter: blur(22px) saturate(160%);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  box-shadow: 0 12px 38px -12px rgba(15, 35, 75, 0.22),
-    0 1px 0 0 rgba(255, 255, 255, 0.6) inset;
+  position: relative;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(4px) saturate(160%);
+  -webkit-backdrop-filter: blur(4px) saturate(160%);
+  backdrop-filter: url(#liquid-glass-lens);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    0 18px 40px -14px rgba(15, 35, 75, 0.22),
+    inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.78),
+    inset 0 -1.5px 3px 0 rgba(186, 230, 253, 0.32);
 }
 
 .dark .glass-pill-nav {
+  background: rgba(12, 18, 30, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 20px 44px -14px rgba(0, 0, 0, 0.65),
+    inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1.5px 3px 0 rgba(96, 165, 250, 0.18);
+}
+
+/* Liquid Glass buttons - crystal-clear transparent */
+.liquid-glass-btn {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(4px) saturate(160%);
+  -webkit-backdrop-filter: blur(4px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  box-shadow:
+    0 12px 26px -10px rgba(12, 34, 78, 0.2),
+    inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.8),
+    inset 0 -1.5px 3px 0 rgba(186, 230, 253, 0.32);
+}
+
+.liquid-glass-btn::before {
+  content: "";
+  position: absolute;
+  inset: 1px 6px auto 6px;
+  height: 36%;
+  border-radius: 999px;
+  pointer-events: none;
   background: linear-gradient(
-    145deg,
-    rgba(23, 28, 39, 0.84) 0%,
-    rgba(17, 21, 30, 0.72) 100%
+    180deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0) 100%
   );
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 14px 40px -12px rgba(0, 0, 0, 0.65),
-    0 1px 0 0 rgba(255, 255, 255, 0.08) inset;
+}
+
+.liquid-glass-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 16px 32px -10px rgba(12, 34, 78, 0.26),
+    inset 0 1.5px 3px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1.5px 4px 0 rgba(147, 197, 253, 0.45);
+}
+
+.liquid-glass-btn:active {
+  transform: scale(0.975);
+}
+
+.dark .liquid-glass-btn {
+  background: rgba(15, 23, 42, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    0 14px 30px -10px rgba(0, 0, 0, 0.55),
+    inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.26),
+    inset 0 -1.5px 4px 0 rgba(96, 165, 250, 0.16);
+}
+
+.dark .liquid-glass-btn::before {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+.liquid-glass-btn-dark {
+  position: relative;
+  overflow: hidden;
+  background: rgba(11, 19, 32, 0.22);
+  backdrop-filter: blur(4px) saturate(160%);
+  -webkit-backdrop-filter: blur(4px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  box-shadow:
+    0 14px 30px -10px rgba(7, 15, 32, 0.36),
+    inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.36),
+    inset 0 -1.5px 4px 0 rgba(96, 165, 250, 0.2);
+}
+
+.liquid-glass-btn-dark::before {
+  content: "";
+  position: absolute;
+  inset: 1px 6px auto 6px;
+  height: 36%;
+  border-radius: 999px;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+.liquid-glass-btn-dark:hover {
+  background: rgba(11, 19, 32, 0.34);
+}
+
+.liquid-glass-btn-dark:active {
+  transform: scale(0.975);
 }
 
 /* Orbital animations for Hero solar system */
@@ -142,5 +254,16 @@
   .orbit-outer,
   .orbit-outer-counter {
     animation: none !important;
+  }
+
+  html.theme-transitioning *,
+  html.theme-transitioning *::before,
+  html.theme-transitioning *::after {
+    transition-duration: 0.01ms !important;
+  }
+
+  .glass-pill-nav {
+    backdrop-filter: blur(18px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
   }
 }

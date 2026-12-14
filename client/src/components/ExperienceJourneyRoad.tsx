@@ -5,30 +5,103 @@ import {
   useScroll,
   useSpring,
   useTransform,
-} from "framer-motion";
+} from "motion/react";
 import {
-  PiBrainDuotone,
-  PiBriefcaseDuotone,
-  PiGraduationCapDuotone,
-  PiRocketLaunchDuotone,
-  PiTrophyDuotone,
-} from "react-icons/pi";
-import { EXPERIENCE_DATA } from "@/data/site-data";
+  Brain,
+  Briefcase,
+  GraduationCap,
+  Rocket,
+  Trophy,
+} from "lucide-react";
 
-const STAGE_ICONS: Record<string, typeof PiBriefcaseDuotone> = {
-  learn: PiGraduationCapDuotone,
-  ship: PiBriefcaseDuotone,
-  compete: PiTrophyDuotone,
-  research: PiBrainDuotone,
-  devops: PiRocketLaunchDuotone,
-};
+interface JourneyStage {
+  id: string;
+  label: string;
+  year: string;
+  title: string;
+  accent: "blue" | "amber";
+  icon: typeof Briefcase;
+  points: string[];
+}
+
+const JOURNEY_STAGES: JourneyStage[] = [
+  {
+    id: "learn",
+    label: "Foundations",
+    year: "2023",
+    title: "B.Sc. Computer Science Foundations",
+    accent: "blue",
+    icon: GraduationCap,
+    points: [
+      "Started B.Sc. in Computer Science at Ajara Mahavidyalaya, Shivaji University",
+      "Mastered Linux Internals, OS, Computer Networks, DBMS, and DSA",
+      "Earned SARTHI Government Diploma in Skill Development & IT",
+      "Built strong programming base in Python, JavaScript, Java, C, and C++",
+    ],
+  },
+  {
+    id: "ship",
+    label: "Industry",
+    year: "2024 – Present",
+    title: "Software & DevOps Intern @ ORELSE",
+    accent: "blue",
+    icon: Briefcase,
+    points: [
+      "Automated GitHub Actions CI/CD for orelse.ai & ova.ngo (-45% release cycle)",
+      "Containerized MERN apps with multi-stage Dockerfiles & Compose (100% parity)",
+      "Managed AWS EC2 Linux VMs, Nginx reverse proxies, Certbot SSL, & Bash cron",
+      "Enforced trunk-based Git workflows and zero-downtime deployments",
+    ],
+  },
+  {
+    id: "compete",
+    label: "Recognition",
+    year: "2025",
+    title: "State-Level Design & Coding Honors",
+    accent: "amber",
+    icon: Trophy,
+    points: [
+      "1st Place (Gold) — State-Level Web Design Championship, Technoparv-2025 (60+ teams)",
+      "1st Place — State-Level Web Design & Technical PPT, Tech-Fusion 2025",
+      "2nd Place — Elite Coders State Competition (C & C++), SGM College, Mahagaon",
+      "Shipped Custom Responsive Hospitality Web App (95+ Lighthouse mobile score)",
+    ],
+  },
+  {
+    id: "research",
+    label: "Research",
+    year: "2025 – 2026",
+    title: "Rice Guard AI Published in JSRI",
+    accent: "amber",
+    icon: Brain,
+    points: [
+      "Built hybrid deep learning ensemble (90% accuracy across 3,798 field images)",
+      "Packaged into Docker container serving Django REST API (<200ms latency)",
+      "Published peer-reviewed paper in JSRI Vol. 12(3), March 2026",
+      "Presented at National Conference on AI in Life Sciences (Feb 2026)",
+    ],
+  },
+  {
+    id: "devops",
+    label: "Cloud & SRE",
+    year: "2026",
+    title: "DevOps, Kubernetes & AWS IaC",
+    accent: "blue",
+    icon: Rocket,
+    points: [
+      "Completed DevOps Zero to Hero Bootcamp (Train With Shubham / Josh Batch)",
+      "Built End-to-End GitOps CI/CD Pipeline on Kubernetes + AWS ECR + Trivy",
+      "Provisioned 3-Tier AWS VPC Stack with Terraform & Ansible",
+      "Open to DevOps, Cloud SRE, and Full-Stack engineering roles",
+    ],
+  },
+];
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export function ExperienceJourneyRoad() {
   const containerRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
-  const stages = EXPERIENCE_DATA.journey;
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -42,7 +115,7 @@ export function ExperienceJourneyRoad() {
   });
 
   const pathLength = useTransform(smoothProgress, [0, 1], [0, 1]);
-  const glowOpacity = useTransform(smoothProgress, [0, 0.15, 1], [0.25, 0.75, 1]);
+  const glowOpacity = useTransform(smoothProgress, [0, 0.15, 1], [0.25, 0.78, 1]);
 
   return (
     <div ref={containerRef} className="relative mt-6 overflow-x-clip py-4">
@@ -57,7 +130,6 @@ export function ExperienceJourneyRoad() {
           fill="none"
           className="h-full w-full overflow-hidden"
         >
-          {/* Background track */}
           <path
             d="M40 8
                C 40 90, 14 140, 14 220
@@ -69,7 +141,6 @@ export function ExperienceJourneyRoad() {
             strokeWidth="12"
             strokeLinecap="round"
           />
-          {/* Scroll-drawn active road */}
           <motion.path
             d="M40 8
                C 40 90, 14 140, 14 220
@@ -80,12 +151,15 @@ export function ExperienceJourneyRoad() {
             className="stroke-[#2573E2] dark:stroke-[#60A5FA]"
             strokeWidth="12"
             strokeLinecap="round"
-            style={{
-              pathLength: reduce ? 1 : pathLength,
-              opacity: reduce ? 0.75 : glowOpacity,
-            }}
+            style={
+              reduce
+                ? { opacity: 0.78 }
+                : {
+                    pathLength,
+                    opacity: glowOpacity,
+                  }
+            }
           />
-          {/* Center dashed lane line */}
           <path
             d="M40 8
                C 40 90, 14 140, 14 220
@@ -103,10 +177,10 @@ export function ExperienceJourneyRoad() {
 
       {/* Alternating milestone nodes */}
       <div className="relative z-10 flex flex-col gap-10 py-2 md:gap-14">
-        {stages.map((stage, index) => {
-          const Icon = STAGE_ICONS[stage.id] ?? PiBriefcaseDuotone;
+        {JOURNEY_STAGES.map((stage, index) => {
+          const Icon = stage.icon;
           const isLeft = index % 2 === 0;
-          const isAccentWarm = index % 2 === 1;
+          const isWarm = stage.accent === "amber";
 
           return (
             <motion.article
@@ -119,7 +193,7 @@ export function ExperienceJourneyRoad() {
               transition={{ duration: 0.65, delay: 0.04, ease: EASE_OUT }}
               className="grid grid-cols-[52px_1fr] items-start gap-4 md:grid-cols-[1fr_64px_1fr] md:gap-6"
             >
-              {/* Center / Left Orb */}
+              {/* Orb */}
               <div className="col-start-1 flex flex-col items-center md:col-start-2">
                 <motion.div
                   initial={reduce ? false : { scale: 0.65, opacity: 0 }}
@@ -132,7 +206,7 @@ export function ExperienceJourneyRoad() {
                     delay: 0.08,
                   }}
                   className={`grid size-[50px] place-items-center rounded-full border-2 bg-white shadow-[0_10px_28px_-8px_rgba(37,115,226,0.45)] md:size-[54px] dark:bg-[#141821] ${
-                    isAccentWarm
+                    isWarm
                       ? "border-[#E59866] text-[#D97706] dark:border-[#F59E0B] dark:text-[#FBBF24]"
                       : "border-[#2573E2] text-[#2573E2] dark:border-[#60A5FA] dark:text-[#60A5FA]"
                   }`}
@@ -156,7 +230,7 @@ export function ExperienceJourneyRoad() {
                 >
                   <span
                     className={`rounded-full px-3 py-0.5 text-[11.5px] font-bold tracking-wider uppercase ${
-                      isAccentWarm
+                      isWarm
                         ? "bg-[#F59E0B]/12 text-[#B45309] dark:bg-[#F59E0B]/15 dark:text-[#FBBF24]"
                         : "bg-[#2573E2]/12 text-[#2573E2] dark:bg-[#60A5FA]/15 dark:text-[#60A5FA]"
                     }`}

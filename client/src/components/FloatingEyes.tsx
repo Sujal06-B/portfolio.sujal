@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { computePupilOffset, type PupilOffset } from "@/lib/site-utils";
+import { computePupilOffset, type PupilOffset } from "@/src/lib/site-utils";
 
 interface FloatingEyesProps {
   onStartProject: () => void;
@@ -7,9 +7,9 @@ interface FloatingEyesProps {
 }
 
 const MESSAGES = [
-  "Open to DevOps, Cloud & SRE roles!",
-  "MERN Developer -> DevOps Engineer.",
-  "Click to connect or say hi!",
+  "Hey! Looking for a DevOps / Full-Stack engineer?",
+  "Based in Kolhapur, open to India & Remote.",
+  "Scroll down or click to connect!",
 ];
 
 export function FloatingEyes({ onStartProject, side = "right" }: FloatingEyesProps) {
@@ -61,9 +61,17 @@ export function FloatingEyes({ onStartProject, side = "right" }: FloatingEyesPro
               setBubbleIdx(null);
               onStartProject();
             }}
-            className="cursor-pointer rounded-full bg-[#2573E2] px-2.5 py-0.5 text-[11.5px] font-semibold text-white hover:bg-[#3B82F6]"
+            className="cursor-pointer rounded-lg bg-[#2573E2] px-2 py-0.5 text-[12px] font-semibold text-white hover:bg-[#1D63C9]"
           >
             Contact
+          </button>
+          <button
+            type="button"
+            onClick={() => setBubbleIdx(null)}
+            aria-label="Dismiss message"
+            className="cursor-pointer text-white/60 hover:text-white"
+          >
+            ×
           </button>
         </div>
       )}
@@ -72,18 +80,19 @@ export function FloatingEyes({ onStartProject, side = "right" }: FloatingEyesPro
         ref={widgetRef}
         type="button"
         onClick={handleClick}
-        aria-label="Interactive eyes — click for status"
-        className="flex h-11 cursor-pointer items-center gap-1.5 rounded-full border border-black/10 bg-white/95 px-2.5 shadow-[0_10px_28px_-8px_rgba(12,20,38,0.35)] backdrop-blur-md transition-transform hover:scale-105 dark:border-white/15 dark:bg-[#151C28]/95"
+        aria-label="Interactive eyes mascot"
+        className="group flex size-[62px] cursor-pointer items-center justify-center gap-[4px] rounded-[18px] bg-[#090B10] shadow-[0_14px_30px_-8px_rgba(0,0,0,0.45)] transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2573E2] sm:size-[68px] dark:border dark:border-white/15"
       >
         {[0, 1].map((eye) => (
           <span
             key={eye}
-            className="relative grid size-6 place-items-center overflow-hidden rounded-full border border-black/15 bg-white"
+            className="relative grid size-[24px] place-items-center overflow-hidden rounded-full bg-white transition-transform duration-100 sm:size-[26px]"
+            style={{ transform: blinking ? "scaleY(0.12)" : "scaleY(1)" }}
           >
             <span
-              className="size-3 rounded-full bg-[#111111] transition-transform duration-75"
+              className="block size-[11px] rounded-full bg-[#090B10] transition-transform duration-75"
               style={{
-                transform: `translate(${offset.x}px, ${offset.y}px) scaleY(${blinking ? 0.12 : 1})`,
+                transform: `translate(${offset.x}px, ${offset.y}px)`,
               }}
             />
           </span>

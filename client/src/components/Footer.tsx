@@ -1,25 +1,21 @@
-import { ArrowUpRight, Download } from "lucide-react";
-import { FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
-import { PROFILE, UI_COPY, type Lang, type RoutePath } from "@/data/site-data";
+import { useRef } from "react";
+import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
+import { FollowText } from "@/src/components/FollowText";
+import { GlassButton } from "@/src/components/Glassmorphism";
+import { LiquidWordmark } from "@/src/components/LiquidWordmark";
+import { PondRippleCanvas } from "@/src/components/PondRippleCanvas";
+import { UI_COPY, type Lang, type RoutePath } from "@/src/data/site-data";
 
 interface FooterProps {
   lang: Lang;
+  dark: boolean;
   onNavigate: (route: RoutePath, opts?: { hash?: string; prefill?: string }) => void;
   hideCta?: boolean;
 }
 
-export function Footer({ lang, onNavigate, hideCta = false }: FooterProps) {
+export function Footer({ lang, dark, onNavigate, hideCta = false }: FooterProps) {
   const copy = UI_COPY[lang];
-
-  const links: { label: string; route: RoutePath }[] = [
-    { label: copy.nav.home, route: "/" },
-    { label: copy.nav.skills, route: "/skills" },
-    { label: copy.nav.projects, route: "/projects" },
-    { label: copy.nav.certifications, route: "/certifications" },
-    { label: copy.nav.openSource, route: "/open-source" },
-    { label: copy.nav.experience, route: "/experience" },
-    { label: copy.nav.contact, route: "/contact" },
-  ];
+  const wordmarkWrapRef = useRef<HTMLDivElement | null>(null);
 
   return (
     <div className="w-full overflow-hidden bg-white text-[#111111] dark:bg-[#0E1015] dark:text-white">
@@ -27,78 +23,148 @@ export function Footer({ lang, onNavigate, hideCta = false }: FooterProps) {
         <section className="mx-auto flex w-full max-w-[1320px] flex-col items-start justify-between gap-10 px-6 py-24 sm:px-12 md:flex-row md:items-center lg:px-16 lg:py-28">
           <h2 className="select-none">
             <span className="block text-[clamp(3rem,6.5vw,5.2rem)] leading-[0.95] font-semibold tracking-[-0.04em] text-[#0B1320] dark:text-white">
-              {copy.sections.ctaLine1}
+              <FollowText text={copy.sections.ctaLine1} radius={200} maxShift={6} maxRotate={7} />
             </span>
             <span
               className="mt-1 block text-[clamp(2.8rem,6.2vw,5rem)] leading-[1.02] font-bold text-[#347BE5] sm:pl-12 dark:text-[#60A5FA]"
               style={{ fontFamily: "var(--font-script)" }}
             >
-              {copy.sections.ctaLine2}
+              <FollowText text={copy.sections.ctaLine2} radius={200} maxShift={6} maxRotate={7} />
             </span>
           </h2>
 
-          <button
-            type="button"
-            onClick={() => onNavigate("/contact")}
-            className="group inline-flex cursor-pointer items-center gap-3 rounded-[22px] bg-[#111111] px-9 py-6 text-[20px] font-semibold text-white shadow-[0_24px_45px_-16px_rgba(0,0,0,0.45)] transition-all duration-300 hover:rotate-0 hover:scale-[1.03] hover:bg-[#1E293B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2573E2] sm:px-11 sm:py-7 sm:text-[22px] md:-rotate-6 dark:bg-white dark:text-[#0B1320] dark:hover:bg-[#E2E8F0]"
-          >
-            <span>{copy.sections.startProject}</span>
-            <ArrowUpRight className="size-6 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </button>
+          <div className="transition-transform duration-300 hover:rotate-0 md:-rotate-6">
+            <GlassButton
+              variant="dark"
+              borderRadius="22px"
+              onClick={() => onNavigate("/contact")}
+              className="group gap-3 px-9 py-6 text-[20px] font-semibold text-white sm:px-11 sm:py-7 sm:text-[22px]"
+            >
+              <span>{copy.sections.startProject}</span>
+              <ArrowUpRight className="size-6 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </GlassButton>
+          </div>
         </section>
       )}
 
       <footer className="border-t border-black/8 pt-10 dark:border-white/10">
         <div className="mx-auto flex w-full max-w-[1320px] flex-col items-center justify-between gap-6 px-6 sm:px-12 md:flex-row lg:px-16">
-          <a
-            href={PROFILE.resumeUrl}
-            download="Sujal_Bolke_Resume.pdf"
-            className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#2573E2] hover:underline dark:text-[#60A5FA]"
-          >
-            <Download className="size-3.5" />
-            <span>{copy.nav.downloadResume}</span>
-          </a>
+          <div className="hidden w-[124px] md:block" aria-hidden />
 
-          <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13.5px] font-medium text-[#374151] dark:text-slate-300">
-            {links.map((item) => (
-              <li key={item.route}>
-                <button
-                  type="button"
-                  onClick={() => onNavigate(item.route)}
-                  className="cursor-pointer transition-colors hover:text-[#2573E2] dark:hover:text-[#60A5FA]"
-                >
-                  {item.label}
-                </button>
-              </li>
-            ))}
+          <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[13.5px] font-medium text-[#374151] dark:text-slate-300">
+            <li>
+              <button
+                type="button"
+                onClick={() => onNavigate("/work")}
+                className="cursor-pointer transition-colors hover:text-[#2573E2] dark:hover:text-[#60A5FA]"
+              >
+                {copy.nav.myWork}
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                onClick={() => onNavigate("/contact")}
+                className="cursor-pointer transition-colors hover:text-[#2573E2] dark:hover:text-[#60A5FA]"
+              >
+                {copy.nav.contact}
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                onClick={() => onNavigate("/about")}
+                className="cursor-pointer transition-colors hover:text-[#2573E2] dark:hover:text-[#60A5FA]"
+              >
+                {copy.nav.about}
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                onClick={() => onNavigate("/blog")}
+                className="cursor-pointer transition-colors hover:text-[#2573E2] dark:hover:text-[#60A5FA]"
+              >
+                {copy.nav.blog}
+              </button>
+            </li>
+            <li>
+              <a
+                href="https://github.com/Sujal06-B"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cursor-pointer transition-colors hover:text-[#2573E2] dark:hover:text-[#60A5FA]"
+              >
+                {copy.footer.restaurantApp}
+              </a>
+            </li>
             <li>
               <button
                 type="button"
                 onClick={() => onNavigate("/privacy")}
                 className="cursor-pointer transition-colors hover:text-[#2573E2] dark:hover:text-[#60A5FA]"
               >
-                Privacy
+                {copy.footer.privacy}
               </button>
             </li>
           </ul>
 
-          <div className="flex items-center gap-4 text-[#111111] dark:text-white">
-            <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="hover:text-[#2573E2] dark:hover:text-[#60A5FA]">
-              <FaGithub className="size-4.5" />
-            </a>
-            <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="hover:text-[#2573E2] dark:hover:text-[#60A5FA]">
-              <FaLinkedin className="size-4.5" />
-            </a>
-            <a href={PROFILE.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:text-[#2573E2] dark:hover:text-[#60A5FA]">
-              <FaInstagram className="size-4.5" />
-            </a>
-          </div>
+          <ul className="flex items-center gap-2.5">
+            <li>
+              <a
+                href="https://linkedin.com/in/sujalbolke"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="grid size-9 place-items-center rounded-full border border-black/10 text-[#111111] transition-colors hover:border-[#2573E2] hover:text-[#2573E2] dark:border-white/15 dark:text-white dark:hover:border-[#60A5FA] dark:hover:text-[#60A5FA]"
+              >
+                <Linkedin className="size-4" />
+              </a>
+            </li>
+            <li>
+              <a
+                href="mailto:bolkesujal@gmail.com"
+                aria-label="Email Sujal"
+                className="grid size-9 place-items-center rounded-full border border-black/10 text-[#111111] transition-colors hover:border-[#2573E2] hover:text-[#2573E2] dark:border-white/15 dark:text-white dark:hover:border-[#60A5FA] dark:hover:text-[#60A5FA]"
+              >
+                <Mail className="size-4" />
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://github.com/Sujal06-B"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                className="grid size-9 place-items-center rounded-full border border-black/10 text-[#111111] transition-colors hover:border-[#2573E2] hover:text-[#2573E2] dark:border-white/15 dark:text-white dark:hover:border-[#60A5FA] dark:hover:text-[#60A5FA]"
+              >
+                <Github className="size-4" />
+              </a>
+            </li>
+          </ul>
         </div>
 
-        {/* Halftone Dot Wordmark */}
-        <div className="mt-10 overflow-hidden px-4 pb-6 text-center select-none">
-          <div className="halftone-wordmark-text text-[clamp(3.2rem,13vw,11rem)] leading-[0.88] font-black tracking-[-0.04em] uppercase">
-            SUJAL BOLKE
+        <div className="mt-6 text-center text-[12.5px] text-[#64748B] dark:text-slate-400">
+          <p>{copy.footer.copyright}</p>
+          <p className="mt-3 text-[12px] opacity-80">{copy.footer.updated}</p>
+        </div>
+
+        {/* Giant Halftone Blue Wordmark on Interactive Pond Ripple Surface */}
+        <div
+          className={`relative mt-6 w-full overflow-hidden pt-6 pb-4 sm:pb-6 ${
+            dark
+              ? "bg-gradient-to-b from-[#0E1015] via-[#0F2344] to-[#173666]"
+              : "bg-gradient-to-b from-white via-[#EFF6FF] to-[#DBEAFE]"
+          }`}
+        >
+          <PondRippleCanvas
+            dark={dark}
+            variant="footer"
+            contentRef={wordmarkWrapRef}
+            distortMaxScale={18}
+          />
+          <div ref={wordmarkWrapRef} className="relative z-10">
+            <LiquidWordmark text="sujal" />
           </div>
         </div>
       </footer>
