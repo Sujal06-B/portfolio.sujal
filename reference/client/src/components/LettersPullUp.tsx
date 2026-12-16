@@ -44,7 +44,7 @@ export function LettersPullUp({
               return (
                 <span
                   key={`${char}-${charIdx}`}
-                  className="inline-block overflow-hidden py-[0.06em]"
+                  className="inline-block overflow-hidden px-[0.02em] py-[0.12em]"
                 >
                   <motion.span
                     aria-hidden="true"

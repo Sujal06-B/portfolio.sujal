@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { Download, Globe, MapPin } from "lucide-react";
-import { FollowText } from "@/src/components/FollowText";
 import { GlassButton } from "@/src/components/Glassmorphism";
+import { LettersPullUp } from "@/src/components/LettersPullUp";
 import { PondRippleCanvas } from "@/src/components/PondRippleCanvas";
 import {
   APPS_LIST,
@@ -140,13 +140,25 @@ export function HeroSection({
           {/* Oversized Display Role Lockup */}
           <div className="mt-2 select-none">
             <div className="text-[clamp(4.4rem,9.2vw,7.6rem)] leading-[0.86] font-normal tracking-[-0.045em] text-white">
-              <FollowText text={copy.roleTop} radius={220} maxShift={7} maxRotate={8} />
+              <LettersPullUp
+                key={`top-${lang}`}
+                text={copy.roleTop}
+                delay={0.05}
+                stagger={0.025}
+                immediate
+              />
             </div>
             <div
               className="mt-1 text-[clamp(2.9rem,5.4vw,4.7rem)] leading-[1.02] font-bold tracking-[-0.01em] text-white"
               style={{ fontFamily: "var(--font-script)" }}
             >
-              <FollowText text={copy.roleScript} radius={190} maxShift={6} maxRotate={7} />
+              <LettersPullUp
+                key={`script-${lang}`}
+                text={copy.roleScript}
+                delay={0.32}
+                stagger={0.022}
+                immediate
+              />
             </div>
           </div>
 
