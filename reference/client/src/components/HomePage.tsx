@@ -162,7 +162,7 @@ export function HomePage({
       {/* 3. Technical Skills - Interactive Tech Stack Gravity Playground */}
       <TechStackGravitySection lang={lang} />
 
-      {/* 4. Experience & Recognition — Sticky Stacking Cards */}
+      {/* 4. Experience & Recognition - Sticky Stacking Cards */}
       <section className="mx-auto w-full max-w-[1380px] px-5 py-12 sm:px-10 lg:px-14">
         <div className="flex flex-col-reverse gap-10 md:grid md:grid-cols-[1.12fr_0.88fr] md:items-start md:gap-12">
           {/* Left: Sticky Stacking Cards */}
@@ -417,7 +417,7 @@ export function HomePage({
         </div>
       </section>
 
-      {/* 8. Honors, Research & Certifications — Scroll-Driven 3D Book */}
+      {/* 8. Honors, Research & Certifications - Scroll-Driven 3D Book */}
       <HonorsBook
         items={HOBBIES}
         title={copy.myHobbies}
