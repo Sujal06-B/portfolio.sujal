@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { Download, Globe, MapPin } from "lucide-react";
-import { FollowText } from "@/src/components/FollowText";
 import { GlassButton } from "@/src/components/Glassmorphism";
+import { LettersPullUp } from "@/src/components/LettersPullUp";
 import { PondRippleCanvas } from "@/src/components/PondRippleCanvas";
 import {
   APPS_LIST,
@@ -140,13 +140,25 @@ export function HeroSection({
           {/* Oversized Display Role Lockup */}
           <div className="mt-2 select-none">
             <div className="text-[clamp(4.4rem,9.2vw,7.6rem)] leading-[0.86] font-normal tracking-[-0.045em] text-white">
-              <FollowText text={copy.roleTop} radius={220} maxShift={7} maxRotate={8} />
+              <LettersPullUp
+                key={`top-${lang}`}
+                text={copy.roleTop}
+                delay={0.05}
+                stagger={0.025}
+                immediate
+              />
             </div>
             <div
               className="mt-1 text-[clamp(2.9rem,5.4vw,4.7rem)] leading-[1.02] font-bold tracking-[-0.01em] text-white"
               style={{ fontFamily: "var(--font-script)" }}
             >
-              <FollowText text={copy.roleScript} radius={190} maxShift={6} maxRotate={7} />
+              <LettersPullUp
+                key={`script-${lang}`}
+                text={copy.roleScript}
+                delay={0.32}
+                stagger={0.022}
+                immediate
+              />
             </div>
           </div>
 
@@ -179,7 +191,7 @@ export function HeroSection({
             <GlassButton
               variant="light"
               borderRadius="14px"
-              href="/Sujal_Resume.pdf"
+              href={`${import.meta.env.BASE_URL}Sujal_Resume.pdf`}
               download="Sujal_Bolke_Resume.pdf"
               className="group gap-2 px-4 py-3 text-[14.5px] font-medium text-[#111111] dark:text-white"
             >
@@ -284,7 +296,7 @@ export function HeroSection({
           {/* Center Avatar */}
           <div className="relative z-10 flex size-24 items-center justify-center overflow-hidden rounded-full border-2 border-white/80 shadow-[0_18px_24px_rgba(15,35,75,0.28)] sm:size-28">
             <img
-              src="/images/site/sujal-avatar.jpg"
+              src={`${import.meta.env.BASE_URL}images/site/sujal-avatar.jpg`}
               alt="Sujal N. Bolke"
               className="size-full object-cover object-top"
             />

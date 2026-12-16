@@ -162,49 +162,118 @@ export function HomePage({
       {/* 3. Technical Skills - Interactive Tech Stack Gravity Playground */}
       <TechStackGravitySection lang={lang} />
 
-      {/* 4. What clients say */}
+      {/* 4. Experience & Recognition — Sticky Stacking Cards */}
       <section className="mx-auto w-full max-w-[1380px] px-5 py-12 sm:px-10 lg:px-14">
-        <h2 className="mb-6 text-[20px] font-semibold tracking-[-0.02em] sm:text-[22px]">
-          {copy.whatClientsSay}
-        </h2>
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-          {TESTIMONIALS.map((t) => {
-            const linkedProject = PORTFOLIO_PROJECTS.find((p) => p.id === t.projectId);
-            return (
-              <figure
-                key={t.id}
-                className="flex flex-col justify-between rounded-[22px] border border-black/8 bg-white p-7 shadow-[0_6px_22px_-16px_rgba(0,0,0,0.12)] sm:p-8 dark:border-white/10 dark:bg-[#141821]"
-              >
-                <div>
-                  <span
-                    aria-hidden
-                    className="block text-[34px] leading-none font-bold text-[#347BE5] dark:text-[#60A5FA]"
-                  >
-                    “
-                  </span>
-                  <blockquote className="mt-3 text-[15.5px] leading-[1.68] text-[#222222] dark:text-slate-200">
-                    {lang === "ja" ? t.quoteJa : t.quote}
-                  </blockquote>
-                </div>
+        <div className="flex flex-col-reverse gap-10 md:grid md:grid-cols-[1.12fr_0.88fr] md:items-start md:gap-12">
+          {/* Left: Sticky Stacking Cards */}
+          <div className="relative grid gap-6 md:gap-0">
+            {TESTIMONIALS.map((t, index) => {
+              const linkedProject = PORTFOLIO_PROJECTS.find((p) => p.id === t.projectId);
+              const cardStyles = [
+                "bg-gradient-to-br from-[#EEF5FF] via-white to-[#DCEBFF] border-[#2573E2]/20 md:rotate-2 dark:from-[#162238] dark:via-[#141821] dark:to-[#192844] dark:border-[#60A5FA]/25",
+                "bg-gradient-to-br from-[#F8FAFC] via-white to-[#EEF2F7] border-black/10 md:rotate-0 dark:from-[#171C26] dark:via-[#141821] dark:to-[#1C2230] dark:border-white/15",
+                "bg-gradient-to-br from-[#FFF7ED] via-white to-[#FFEDD5] border-[#E59866]/30 md:-rotate-2 dark:from-[#231B15] dark:via-[#141821] dark:to-[#281E16] dark:border-[#F59E0B]/25",
+              ];
 
-                <figcaption className="mt-8 pt-2 text-[14px]">
-                  <div className="font-semibold text-[#111111] dark:text-white">
-                    {lang === "ja" ? t.ownerPrefixJa : `${t.ownerPrefix} `}
-                    <button
-                      type="button"
-                      onClick={() => linkedProject && onSelectProject(linkedProject)}
-                      className="cursor-pointer underline decoration-black/40 underline-offset-4 transition-colors hover:text-[#2573E2] hover:decoration-[#2573E2] dark:decoration-white/40 dark:hover:text-[#60A5FA]"
-                    >
-                      {t.projectName}
-                    </button>
-                  </div>
-                  <div className="mt-0.5 text-[13.5px] text-[#64748B] dark:text-slate-400">
-                    {lang === "ja" ? t.locationJa : t.location}
-                  </div>
-                </figcaption>
-              </figure>
-            );
-          })}
+              return (
+                <figure
+                  key={t.id}
+                  style={{ zIndex: index + 1 }}
+                  className="sticky top-24 grid place-items-center py-2 md:top-0 md:h-[78vh] md:py-0"
+                >
+                  <article
+                    className={`flex w-full max-w-[540px] flex-col justify-between rounded-[24px] border p-7 shadow-[0_24px_48px_-22px_rgba(12,24,48,0.28)] transition-transform duration-300 hover:rotate-0 sm:p-9 dark:shadow-[0_24px_48px_-20px_rgba(0,0,0,0.65)] ${
+                      cardStyles[index % cardStyles.length]
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span
+                          aria-hidden
+                          className="block text-[36px] leading-none font-bold text-[#347BE5] dark:text-[#60A5FA]"
+                        >
+                          “
+                        </span>
+                        <span className="rounded-full border border-black/8 bg-white/80 px-2.5 py-0.5 text-[11px] font-bold tracking-wider text-[#2573E2] dark:border-white/12 dark:bg-[#0E1015]/70 dark:text-[#60A5FA]">
+                          0{index + 1} / 0{TESTIMONIALS.length}
+                        </span>
+                      </div>
+                      <blockquote className="mt-3 text-[15.5px] leading-[1.7] text-[#1E293B] sm:text-[16.5px] dark:text-slate-200">
+                        {lang === "ja" ? t.quoteJa : t.quote}
+                      </blockquote>
+                    </div>
+
+                    <figcaption className="mt-8 border-t border-black/8 pt-4 text-[14px] dark:border-white/10">
+                      <div className="font-semibold text-[#111111] dark:text-white">
+                        {lang === "ja" ? t.ownerPrefixJa : `${t.ownerPrefix} `}
+                        <button
+                          type="button"
+                          onClick={() => linkedProject && onSelectProject(linkedProject)}
+                          className="cursor-pointer underline decoration-black/40 underline-offset-4 transition-colors hover:text-[#2573E2] hover:decoration-[#2573E2] dark:decoration-white/40 dark:hover:text-[#60A5FA]"
+                        >
+                          {t.projectName}
+                        </button>
+                      </div>
+                      <div className="mt-0.5 text-[13px] text-[#64748B] dark:text-slate-400">
+                        {lang === "ja" ? t.locationJa : t.location}
+                      </div>
+                    </figcaption>
+                  </article>
+                </figure>
+              );
+            })}
+          </div>
+
+          {/* Right: Sticky Editorial Title Column */}
+          <div className="md:sticky md:top-0 md:flex md:h-[78vh] md:flex-col md:justify-center md:pl-4">
+            <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-[#2573E2]/20 bg-[#EEF5FF] px-3 py-1 text-[11.5px] font-semibold tracking-[0.06em] text-[#2573E2] uppercase dark:border-[#60A5FA]/25 dark:bg-[#171E2C] dark:text-[#60A5FA]">
+              {copy.whatClientsSay}
+            </span>
+
+            <h2 className="mt-4 text-[clamp(2rem,4vw,3.1rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-[#111111] dark:text-white">
+              {lang === "ja" ? (
+                <>
+                  実務での成果と <br />
+                  <span
+                    className="text-[1.15em] font-bold text-[#2573E2] dark:text-[#60A5FA]"
+                    style={{ fontFamily: "var(--font-script)" }}
+                  >
+                    実績・受賞歴
+                  </span>
+                </>
+              ) : (
+                <>
+                  Production impact <br />
+                  <span
+                    className="text-[1.15em] font-bold text-[#2573E2] dark:text-[#60A5FA]"
+                    style={{ fontFamily: "var(--font-script)" }}
+                  >
+                    &amp; recognition
+                  </span>
+                </>
+              )}
+            </h2>
+
+            <p className="mt-4 max-w-[420px] text-[15px] leading-[1.65] text-[#525252] dark:text-slate-400">
+              {lang === "ja"
+                ? "スクロールしてカードを重ねながら、ORELSEでの開発・JSRI論文・州レベル競技会の受賞歴をご覧ください。"
+                : "Scroll down to stack through startup engineering at ORELSE, peer-reviewed JSRI research, and state championship wins."}
+            </p>
+
+            <div className="mt-6 flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                onClick={() => onNavigate("/about")}
+                className="group inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#111111] px-5 py-2.5 text-[14px] font-medium text-white transition-all hover:-translate-y-0.5 hover:bg-[#2573E2] dark:bg-white dark:text-[#111111] dark:hover:bg-[#60A5FA]"
+              >
+                <span>{lang === "ja" ? "経歴を詳しく見る" : "Full experience & timeline"}</span>
+                <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+              </button>
+              <span className="text-[12.5px] font-medium text-[#64748B] dark:text-slate-400">
+                Scroll to stack ↓
+              </span>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -303,7 +372,7 @@ export function HomePage({
           <figure className="mx-auto w-[235px] -rotate-3 rounded-[4px] bg-white p-3.5 pb-5 shadow-[0_24px_48px_-18px_rgba(12,20,38,0.28)] ring-1 ring-black/6 transition-transform duration-300 hover:rotate-0 sm:w-[255px] dark:bg-[#F8FAFC]">
             <div className="aspect-[3/3.8] w-full overflow-hidden bg-slate-200">
               <img
-                src="/images/site/sujal-avatar.jpg"
+                src={`${import.meta.env.BASE_URL}images/site/sujal-avatar.jpg`}
                 alt="Portrait of Sujal N. Bolke"
                 className="size-full object-cover object-top"
               />

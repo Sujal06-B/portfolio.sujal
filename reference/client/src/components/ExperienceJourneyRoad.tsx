@@ -5,14 +5,14 @@ import {
   useScroll,
   useSpring,
   useTransform,
-} from "framer-motion";
+} from "motion/react";
 import {
-  PiBrainDuotone,
-  PiBriefcaseDuotone,
-  PiGraduationCapDuotone,
-  PiRocketLaunchDuotone,
-  PiTrophyDuotone,
-} from "react-icons/pi";
+  Brain,
+  Briefcase,
+  GraduationCap,
+  Rocket,
+  Trophy,
+} from "lucide-react";
 
 interface JourneyStage {
   id: string;
@@ -20,7 +20,7 @@ interface JourneyStage {
   year: string;
   title: string;
   accent: "blue" | "amber";
-  icon: typeof PiBriefcaseDuotone;
+  icon: typeof Briefcase;
   points: string[];
 }
 
@@ -31,7 +31,7 @@ const JOURNEY_STAGES: JourneyStage[] = [
     year: "2023",
     title: "B.Sc. Computer Science Foundations",
     accent: "blue",
-    icon: PiGraduationCapDuotone,
+    icon: GraduationCap,
     points: [
       "Started B.Sc. in Computer Science at Ajara Mahavidyalaya, Shivaji University",
       "Mastered Linux Internals, OS, Computer Networks, DBMS, and DSA",
@@ -45,7 +45,7 @@ const JOURNEY_STAGES: JourneyStage[] = [
     year: "2024 – Present",
     title: "Software & DevOps Intern @ ORELSE",
     accent: "blue",
-    icon: PiBriefcaseDuotone,
+    icon: Briefcase,
     points: [
       "Automated GitHub Actions CI/CD for orelse.ai & ova.ngo (-45% release cycle)",
       "Containerized MERN apps with multi-stage Dockerfiles & Compose (100% parity)",
@@ -59,7 +59,7 @@ const JOURNEY_STAGES: JourneyStage[] = [
     year: "2025",
     title: "State-Level Design & Coding Honors",
     accent: "amber",
-    icon: PiTrophyDuotone,
+    icon: Trophy,
     points: [
       "1st Place (Gold) — State-Level Web Design Championship, Technoparv-2025 (60+ teams)",
       "1st Place — State-Level Web Design & Technical PPT, Tech-Fusion 2025",
@@ -73,7 +73,7 @@ const JOURNEY_STAGES: JourneyStage[] = [
     year: "2025 – 2026",
     title: "Rice Guard AI Published in JSRI",
     accent: "amber",
-    icon: PiBrainDuotone,
+    icon: Brain,
     points: [
       "Built hybrid deep learning ensemble (90% accuracy across 3,798 field images)",
       "Packaged into Docker container serving Django REST API (<200ms latency)",
@@ -87,7 +87,7 @@ const JOURNEY_STAGES: JourneyStage[] = [
     year: "2026",
     title: "DevOps, Kubernetes & AWS IaC",
     accent: "blue",
-    icon: PiRocketLaunchDuotone,
+    icon: Rocket,
     points: [
       "Completed DevOps Zero to Hero Bootcamp (Train With Shubham / Josh Batch)",
       "Built End-to-End GitOps CI/CD Pipeline on Kubernetes + AWS ECR + Trivy",
